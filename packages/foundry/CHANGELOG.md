@@ -1,5 +1,41 @@
 # @osdk/foundry
 
+## 2.90.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1945.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/foundry.admin@2.90.0
+  - @osdk/foundry.agents@2.90.0
+  - @osdk/foundry.aipagents@2.90.0
+  - @osdk/foundry.audit@2.90.0
+  - @osdk/foundry.checkpoints@2.90.0
+  - @osdk/foundry.connectivity@2.90.0
+  - @osdk/foundry.core@2.90.0
+  - @osdk/foundry.datahealth@2.90.0
+  - @osdk/foundry.datasets@2.90.0
+  - @osdk/foundry.filesystem@2.90.0
+  - @osdk/foundry.functions@2.90.0
+  - @osdk/foundry.geo@2.90.0
+  - @osdk/foundry.languagemodels@2.90.0
+  - @osdk/foundry.mediasets@2.90.0
+  - @osdk/foundry.models@2.90.0
+  - @osdk/foundry.notepad@2.90.0
+  - @osdk/foundry.ontologies@2.90.0
+  - @osdk/foundry.operations@2.90.0
+  - @osdk/foundry.orchestration@2.90.0
+  - @osdk/foundry.pack@2.90.0
+  - @osdk/foundry.publicapis@2.90.0
+  - @osdk/foundry.sqlqueries@2.90.0
+  - @osdk/foundry.streams@2.90.0
+  - @osdk/foundry.thirdpartyapplications@2.90.0
+  - @osdk/foundry.widgets@2.90.0
+  - @osdk/foundry.geojson@2.90.0
+
 ## 2.89.0
 
 ### Minor Changes

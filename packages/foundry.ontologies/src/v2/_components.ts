@@ -1046,7 +1046,7 @@ export type ArtifactRepositoryRid = LooselyBrandedString<
 /**
  * Log Safety: SAFE
  */
-export type AsyncActionOperation = undefined; // {"locator":{"namespaceName":"Ontologies","localName":"AsyncActionOperation"},"type":{"type":"asyncOperation","asyncOperation":{"operationType":"applyActionAsync","resultType":{"locator":{"namespaceName":"Ontologies","localName":"AsyncApplyActionResponse"}},"stageType":{"locator":{"namespaceName":"Ontologies","localName":"AsyncActionStatus"}}}},"safety":"SAFE","documentation":{"example":[]}}
+export type AsyncActionOperation = undefined; // {"locator":{"namespaceName":"Ontologies","localName":"AsyncActionOperation"},"type":{"type":"asyncOperation","asyncOperation":{"operationType":"applyActionAsync","resultType":{"locator":{"namespaceName":"Ontologies","localName":"AsyncApplyActionResponse"}},"stageType":{"locator":{"namespaceName":"Ontologies","localName":"AsyncActionStatus"}}}},"safety":"SAFE","documentation":{"example":[]},"identifiesResourceTypes":[]}
 
 /**
  * Log Safety: SAFE
@@ -1068,7 +1068,7 @@ export interface AsyncApplyActionOperationResponseV2 {}
 /**
  * Log Safety: SAFE
  */
-export type AsyncApplyActionOperationV2 = undefined; // {"locator":{"namespaceName":"Ontologies","localName":"AsyncApplyActionOperationV2"},"type":{"type":"asyncOperation","asyncOperation":{"operationType":"applyActionAsyncV2","resultType":{"locator":{"namespaceName":"Ontologies","localName":"AsyncApplyActionOperationResponseV2"}},"stageType":{"locator":{"namespaceName":"Ontologies","localName":"AsyncActionStatus"}}}},"safety":"SAFE","documentation":{"example":[]}}
+export type AsyncApplyActionOperationV2 = undefined; // {"locator":{"namespaceName":"Ontologies","localName":"AsyncApplyActionOperationV2"},"type":{"type":"asyncOperation","asyncOperation":{"operationType":"applyActionAsyncV2","resultType":{"locator":{"namespaceName":"Ontologies","localName":"AsyncApplyActionOperationResponseV2"}},"stageType":{"locator":{"namespaceName":"Ontologies","localName":"AsyncActionStatus"}}}},"safety":"SAFE","documentation":{"example":[]},"identifiesResourceTypes":[]}
 
 /**
  * Log Safety: UNSAFE

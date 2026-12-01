@@ -1,5 +1,18 @@
 # @osdk/foundry.orchestration
 
+## 2.90.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1945.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/foundry.core@2.90.0
+  - @osdk/foundry.datasets@2.90.0
+  - @osdk/foundry.filesystem@2.90.0
+
 ## 2.89.0
 
 ### Minor Changes
