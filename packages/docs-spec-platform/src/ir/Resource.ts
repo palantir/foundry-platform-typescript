@@ -117,7 +117,7 @@ export interface SseResponseType {
 
 export interface NoContentResponseBody {
   type: "noContent";
-  noContent: Record<string, never>;
+  noContent: Record<string, unknown>;
 }
 
 export interface ReferenceResponseType {

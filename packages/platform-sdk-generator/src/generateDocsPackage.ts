@@ -65,13 +65,7 @@ export async function generateDocsPackage(
   await fs.mkdir(namespacesDir, { recursive: true });
 
   const namespaceEntries = ir.namespaces.map((namespace) => ({
-    namespace: {
-      ...namespace,
-      components: namespace.components.map(component => ({
-        ...component,
-        identifiesResourceTypes: component.identifiesResourceTypes ?? [],
-      })),
-    },
+    namespace,
     namespaceIdentifier: `${namespace.name}${namespace.version.toUpperCase()}`,
   }));
 
@@ -81,9 +75,12 @@ export async function generateDocsPackage(
         path.join(namespacesDir, `${namespaceIdentifier}.ts`),
         `${copyright}
 import type { Namespace } from "../../ir/Namespace.js";
+import type { WithAdditionalFields } from "../../ir/WithAdditionalFields.js";
 
 // dprint-ignore
-export const ${namespaceIdentifier}: Namespace = ${JSON.stringify(namespace)};
+const namespace: WithAdditionalFields<Namespace> = ${JSON.stringify(namespace)};
+
+export const ${namespaceIdentifier}: Namespace = namespace;
 `,
       )
     ),
