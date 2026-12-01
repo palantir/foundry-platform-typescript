@@ -31,6 +31,15 @@ export interface ClientCapabilities {
 }
 
 /**
+ * A unique identifier of a Foundry interface type.
+ *
+ * Log Safety: SAFE
+ */
+export type FoundryInterfaceTypeRid = LooselyBrandedString<
+  "FoundryInterfaceTypeRid"
+>;
+
+/**
  * A unique identifier of a Foundry object property.
  *
  * Log Safety: SAFE
@@ -84,6 +93,41 @@ export interface Invocation {
 }
 
 /**
+ * The component is non-functional.
+ *
+ * Log Safety: SAFE
+ */
+export interface InvocationComponentError {}
+
+/**
+ * The component is fully functional.
+ *
+ * Log Safety: SAFE
+ */
+export interface InvocationComponentOkay {}
+
+/**
+   * The status of an invocation component.
+
+error: The component is non-functional.
+warn: The component is partially functional.
+okay: The component is fully functional.
+   *
+   * Log Safety: SAFE
+   */
+export type InvocationComponentStatus =
+  | ({ type: "okay" } & InvocationComponentOkay)
+  | ({ type: "warn" } & InvocationComponentWarning)
+  | ({ type: "error" } & InvocationComponentError);
+
+/**
+ * The component is partially functional.
+ *
+ * Log Safety: SAFE
+ */
+export interface InvocationComponentWarning {}
+
+/**
  * Client supplied session-unique identifier for a specific invocation of a render function.
  *
  * Log Safety: UNSAFE
@@ -96,6 +140,15 @@ export type InvocationId = LooselyBrandedString<"InvocationId">;
 export interface InvocationObject {
   capabilities: ClientCapabilities;
   invocations?: Array<Invocation>;
+}
+
+/**
+ * The state of an invocation.
+ *
+ * Log Safety: SAFE
+ */
+export interface InvocationState {
+  status: InvocationComponentStatus;
 }
 
 /**
@@ -294,6 +347,13 @@ export interface ObjectsReferenceObjectSet {
 }
 
 /**
+ * The unique Resource Identifier (RID) of a Foundry object type.
+ *
+ * Log Safety: SAFE
+ */
+export type ObjectTypeRid = LooselyBrandedString<"ObjectTypeRid">;
+
+/**
    * Renderable content represented with raster tiles in the Web Mercator (EPSG:3857) projection, laid out with the
 single root tile, (z=0, x=0, y=0), covering the whole world. Construct the url using the url template supplied
 to load the raster tile.
@@ -361,9 +421,63 @@ rendering the objects.
    *
    * Log Safety: SAFE
    */
-export type RendererReference = {
-  type: "standard";
-} & StandardRendererReference;
+export type RendererReference =
+  | ({ type: "standard" } & StandardRendererReference)
+  | ({ type: "rendererSet" } & RendererSetRendererReference);
+
+/**
+ * The default renderer set configured for the given input type.
+ *
+ * Log Safety: SAFE
+ */
+export interface RendererSetDefaultsReference {
+  inputType: RendererSetInputType;
+}
+
+/**
+ * The type of objects that a renderer set can render.
+ *
+ * Log Safety: SAFE
+ */
+export type RendererSetInputType =
+  | ({ type: "interfaceType" } & RendererSetInterfaceTypeInput)
+  | ({ type: "objectType" } & RendererSetObjectTypeInput);
+
+/**
+ * A renderer set input of a Foundry interface type.
+ *
+ * Log Safety: SAFE
+ */
+export interface RendererSetInterfaceTypeInput {
+  interfaceTypeRid: FoundryInterfaceTypeRid;
+}
+
+/**
+ * A renderer set input of a Foundry object type.
+ *
+ * Log Safety: SAFE
+ */
+export interface RendererSetObjectTypeInput {
+  objectTypeRid: ObjectTypeRid;
+}
+
+/**
+ * Reference to a renderer set.
+ *
+ * Log Safety: SAFE
+ */
+export type RendererSetReference = {
+  type: "defaults";
+} & RendererSetDefaultsReference;
+
+/**
+ * A renderer resolved from a renderer set.
+ *
+ * Log Safety: SAFE
+ */
+export interface RendererSetRendererReference {
+  reference: RendererSetReference;
+}
 
 /**
  * Log Safety: UNSAFE
@@ -374,11 +488,14 @@ export interface RenderInvocationObjectRequest {
 }
 
 /**
+ * The renderables, sourcings, and invocation states produced by the requested invocations.
+ *
  * Log Safety: UNSAFE
  */
 export interface RenderObjectsResponse {
   renderables?: Array<Renderable>;
   sourcings?: Array<Sourcing>;
+  invocationStates: Record<InvocationId, InvocationState>;
 }
 
 /**

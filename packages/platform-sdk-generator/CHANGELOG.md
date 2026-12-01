@@ -1,5 +1,13 @@
 # @osdk/platform-sdk-generator
 
+## 0.88.0
+
+### Patch Changes
+
+- Updated dependencies [fdc4f3d]
+- Updated dependencies
+  - @osdk/docs-spec-platform@0.7.0
+
 ## 0.87.0
 
 ### Minor Changes
