@@ -22,6 +22,7 @@ import { parse as parseYaml } from "yaml";
 import type { Arguments, Argv, CommandModule } from "yargs";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
+import { bundledDeprecatedFiles, checkGeneration } from "./checkGeneration.js";
 import { generateExternalSdk } from "./external/generateExternalSdk.js";
 import { generatePlatformSdks } from "./generatePlatformSdks.js";
 import { updateSls } from "./updateSls.js";
@@ -33,6 +34,25 @@ export async function cli(
     .version(false)
     .command(new GenerateCommand())
     .command(new GenerateExternalCommand())
+    .command(
+      "check",
+      "Generate and type-check SDKs from local inputs",
+      args =>
+        args
+          .option("inputFile", {
+            describe: "The API specification to generate and validate",
+            type: "string",
+            demandOption: true,
+          })
+          .option("outputDir", { type: "string", demandOption: true })
+          .option("deprecatedFile", {
+            describe:
+              "Legacy specification files; defaults to the bundled definitions",
+            type: "string",
+            array: true,
+          }),
+      async args => checkGeneration(args),
+    )
     .demandCommand();
 
   return base.parseAsync();
@@ -42,7 +62,7 @@ export interface Options {
   inputFile: string;
   manifestFile: string;
   outputDir: string;
-  deprecatedFile: string[];
+  deprecatedFile?: string[];
 }
 
 export class GenerateCommand implements CommandModule<{}, Options> {
@@ -75,7 +95,7 @@ export class GenerateCommand implements CommandModule<{}, Options> {
           "The location of the API IR that contains deprecated or legacy components no longer in the original IR",
         type: "string",
         array: true,
-        demandOption: true,
+        demandOption: false,
       });
   }
 
@@ -99,8 +119,9 @@ export class GenerateCommand implements CommandModule<{}, Options> {
     );
 
     const deprecatedIrSpecs: ApiSpec[] = await Promise.all(
-      args.deprecatedFile.map(async deprecatedFile =>
-        JSON.parse(await fs.readFile(deprecatedFile, { encoding: "utf8" }))
+      (args.deprecatedFile ?? await bundledDeprecatedFiles()).map(
+        async deprecatedFile =>
+          JSON.parse(await fs.readFile(deprecatedFile, { encoding: "utf8" })),
       ),
     );
     const pkgDirs = await generatePlatformSdks(
