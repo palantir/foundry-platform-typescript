@@ -1,5 +1,12 @@
 # @osdk/internal.foundry.mediasets
 
+## 2.91.0
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/internal.foundry.core@2.91.0
+
 ## 2.90.0
 
 ### Patch Changes

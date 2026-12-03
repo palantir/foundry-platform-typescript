@@ -1,5 +1,16 @@
 # @osdk/internal.foundry.core
 
+## 2.91.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1945.3
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/internal.foundry.geo@2.91.0
+
 ## 2.90.0
 
 ### Minor Changes

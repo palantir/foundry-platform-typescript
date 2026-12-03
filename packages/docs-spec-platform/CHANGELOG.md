@@ -1,5 +1,12 @@
 # @osdk/docs-spec-platform
 
+## 0.8.0
+
+### Minor Changes
+
+- 3e8454d: Allow additional fields in generated documentation IR while retaining checks for required fields and known field types.
+- Regenerate SDKs with API version 1.1945.3
+
 ## 0.7.0
 
 ### Minor Changes

@@ -383,7 +383,14 @@ delay.
    */
 export type SendEventResult =
   | ({ type: "accepted" } & SendEventAccepted)
-  | ({ type: "sessionNotReady" } & SessionNotReady);
+  | ({ type: "sessionNotReady" } & SendEventSessionNotReady);
+
+/**
+ * The session has not started and cannot accept events yet. Retry after a short delay.
+ *
+ * Log Safety: SAFE
+ */
+export interface SendEventSessionNotReady {}
 
 /**
  * Identifies an Agent session.
@@ -393,7 +400,7 @@ export type SendEventResult =
 export type SessionId = LooselyBrandedString<"SessionId">;
 
 /**
- * The session has not started and cannot be read or accept events yet. Retry after a short delay.
+ * The session has not started and its state cannot be read yet. Retry after a short delay.
  *
  * Log Safety: SAFE
  */

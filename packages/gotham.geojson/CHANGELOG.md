@@ -1,5 +1,11 @@
 # @osdk/gotham.geojson
 
+## 0.63.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1945.3
+
 ## 0.62.0
 
 ### Minor Changes
