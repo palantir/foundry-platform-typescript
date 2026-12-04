@@ -79,20 +79,20 @@ export type BlockWidth = number;
 export type Color = LooselyBrandedString<"Color">;
 
 /**
+ * Log Safety: UNSAFE
+ */
+export interface CreateDocumentRequest {
+  parentFolderRid: FolderRid;
+  documentName?: string;
+  content?: DocumentContent;
+}
+
+/**
  * Log Safety: SAFE
  */
 export interface CreateExportJobRequest {
   exportJobSource: ExportJobSource;
   exportJobTarget: ExportJobTarget;
-}
-
-/**
- * Log Safety: UNSAFE
- */
-export interface CreateNotepadDocumentRequest {
-  documentName?: string;
-  parentFolderRid: _Filesystem.FolderRid;
-  content?: DocumentContent;
 }
 
 /**
@@ -222,6 +222,13 @@ export interface File {
  * Log Safety: SAFE
  */
 export type FileRid = LooselyBrandedString<"FileRid">;
+
+/**
+ * The unique resource identifier (RID) of a Folder.
+ *
+ * Log Safety: SAFE
+ */
+export type FolderRid = LooselyBrandedString<"FolderRid">;
 
 /**
    * The font size in pixels, which must be greater than 5 and less than or equal to 204.
@@ -450,6 +457,13 @@ export type ObjectPropertyMentionOntologyFormatting =
 export type ObjectReference = { type: "objectRid" } & ObjectRidSelector;
 
 /**
+ * The Resource Identifier (RID) for an ontology object instance.
+ *
+ * Log Safety: SAFE
+ */
+export type ObjectRid = LooselyBrandedString<"ObjectRid">;
+
+/**
  * Identifies an Ontology object by its object RID.
  *
  * Log Safety: SAFE
@@ -467,6 +481,14 @@ export interface Placeholder {
   elementType: string;
   reason: string;
 }
+
+/**
+   * The name of the property in the API. To find the API name for your property, use the Get object type
+endpoint or check the Ontology Manager.
+   *
+   * Log Safety: UNSAFE
+   */
+export type PropertyApiName = LooselyBrandedString<"PropertyApiName">;
 
 /**
  * Identifies an Ontology property by its property API name.
@@ -493,6 +515,13 @@ export interface ResourceMention {
   resourceRid: _Filesystem.ResourceRid;
   formatting?: TextFormatting;
 }
+
+/**
+ * The unique resource identifier (RID) of a resource.
+ *
+ * Log Safety: UNSAFE
+ */
+export type ResourceRid = LooselyBrandedString<"ResourceRid">;
 
 /**
  * Log Safety: UNSAFE

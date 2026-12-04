@@ -1,5 +1,18 @@
 # @osdk/platform-sdk-generator
 
+## 0.89.0
+
+### Minor Changes
+
+- c4f8d16: Rename Marketplace to DevOps
+- 3e8454d: Allow additional fields in generated documentation IR while retaining checks for required fields and known field types.
+
+### Patch Changes
+
+- Updated dependencies [3e8454d]
+- Updated dependencies
+  - @osdk/docs-spec-platform@0.8.0
+
 ## 0.88.0
 
 ### Patch Changes

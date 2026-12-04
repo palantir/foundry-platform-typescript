@@ -1,5 +1,18 @@
 # @osdk/internal.foundry.ontologies
 
+## 2.91.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1946.4
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/internal.foundry.core@2.91.0
+  - @osdk/internal.foundry.datasets@2.91.0
+  - @osdk/internal.foundry.geo@2.91.0
+
 ## 2.90.0
 
 ### Minor Changes

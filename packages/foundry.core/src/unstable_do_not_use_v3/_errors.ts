@@ -36,7 +36,7 @@ export interface BatchRequestSizeExceededLimit {
 }
 
 /**
- * The provided page size was negative. Page sizes must be greater than or equal to zero.
+ * The provided page size is outside the allowed range for this operation.
  *
  * Log Safety: SAFE
  */
@@ -44,7 +44,7 @@ export interface InvalidPageSize {
   errorCode: "INVALID_ARGUMENT";
   errorName: "InvalidPageSize";
   errorDescription:
-    "The provided page size was negative. Page sizes must be greater than or equal to zero.";
+    "The provided page size is outside the allowed range for this operation.";
   errorInstanceId: string;
   parameters: {
     pageSize: unknown;

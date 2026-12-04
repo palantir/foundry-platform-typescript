@@ -28,6 +28,7 @@ import { CoreV3 } from "./namespaces/CoreV3.js";
 import { DataHealthV2 } from "./namespaces/DataHealthV2.js";
 import { DatasetsV1 } from "./namespaces/DatasetsV1.js";
 import { DatasetsV2 } from "./namespaces/DatasetsV2.js";
+import { DevOpsV3 } from "./namespaces/DevOpsV3.js";
 import { EndpointsV3 } from "./namespaces/EndpointsV3.js";
 import { FilesystemV2 } from "./namespaces/FilesystemV2.js";
 import { FilesystemV3 } from "./namespaces/FilesystemV3.js";
@@ -39,7 +40,6 @@ import { GeoV2 } from "./namespaces/GeoV2.js";
 import { LanguageModelsV2 } from "./namespaces/LanguageModelsV2.js";
 import { LohiV2 } from "./namespaces/LohiV2.js";
 import { MapRenderingV2 } from "./namespaces/MapRenderingV2.js";
-import { MarketplaceV3 } from "./namespaces/MarketplaceV3.js";
 import { MediaSetsV2 } from "./namespaces/MediaSetsV2.js";
 import { ModelsV2 } from "./namespaces/ModelsV2.js";
 import { NotepadV2 } from "./namespaces/NotepadV2.js";
@@ -107,7 +107,7 @@ export const PLATFORM_API_IR: ApiSpec = {
     GaiaV2,
     FilesystemV3,
     CoreV3,
-    MarketplaceV3,
+    DevOpsV3,
     OrchestratorV3,
     EndpointsV3,
     TilesV3,

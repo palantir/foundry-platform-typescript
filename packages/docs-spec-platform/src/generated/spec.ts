@@ -1417,10 +1417,10 @@ export const PLATFORM_API_DOCS_SPEC = {
     "v2.searchRecords": {
       "variables": {},
     },
-    "v2.getNotepadDocument": {
+    "v2.createNotepadDocument": {
       "variables": {},
     },
-    "v2.createNotepadDocument": {
+    "v2.getNotepadDocument": {
       "variables": {},
     },
     "v2.generateTemplate": {
@@ -1562,6 +1562,9 @@ export const PLATFORM_API_DOCS_SPEC = {
       "variables": {},
     },
     "v3.listMarketplaceProducts": {
+      "variables": {},
+    },
+    "v3.listMarketplaceProductReleaseVersions": {
       "variables": {},
     },
     "v3.completeProcessExecutionSignal": {
