@@ -53,6 +53,7 @@ export type {
   SendEventRequest,
   SendEventResponse,
   SendEventResult,
+  SendEventSessionNotReady,
   SessionId,
   SessionNotReady,
   SessionStateAvailable,

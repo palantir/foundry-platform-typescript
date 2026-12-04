@@ -29,6 +29,31 @@ import type * as _Notepad from "../_components.js";
 
 //
 
+const _create: $FoundryPlatformMethod<
+  (
+    $body: _Notepad.CreateDocumentRequest,
+    $queryParams?: { preview?: _Core.PreviewMode | undefined },
+  ) => Promise<_Notepad.Document>
+> = [1, "/v2/notepad/documents", 3];
+
+/**
+ * Creates a Document in the specified parent folder, optionally with a name and content.
+ *
+ * @alpha
+ *
+ * Required Scopes: [api:notepad-write]
+ * URL: /v2/notepad/documents
+ */
+export function create(
+  $ctx: $Client | $ClientContext | $OldClient | $OldClientContext,
+  ...args: [
+    $body: _Notepad.CreateDocumentRequest,
+    $queryParams?: { preview?: _Core.PreviewMode | undefined },
+  ]
+): Promise<_Notepad.Document> {
+  return $foundryPlatformFetch($ctx, _create, ...args);
+}
+
 const _get: $FoundryPlatformMethod<
   (
     documentRid: _Notepad.DocumentRid,
@@ -61,29 +86,4 @@ export function get(
   ]
 ): Promise<_Notepad.GetDocumentResponse> {
   return $foundryPlatformFetch($ctx, _get, ...args);
-}
-
-const _create: $FoundryPlatformMethod<
-  (
-    $body: _Notepad.CreateNotepadDocumentRequest,
-    $queryParams?: { preview?: _Core.PreviewMode | undefined },
-  ) => Promise<_Notepad.Document>
-> = [1, "/v2/notepad/documents/create", 3];
-
-/**
- * Creates a Document in the specified parent folder, optionally with a name and content.
- *
- * @alpha
- *
- * Required Scopes: [api:notepad-write]
- * URL: /v2/notepad/documents/create
- */
-export function create(
-  $ctx: $Client | $ClientContext | $OldClient | $OldClientContext,
-  ...args: [
-    $body: _Notepad.CreateNotepadDocumentRequest,
-    $queryParams?: { preview?: _Core.PreviewMode | undefined },
-  ]
-): Promise<_Notepad.Document> {
-  return $foundryPlatformFetch($ctx, _create, ...args);
 }
