@@ -1,5 +1,11 @@
 # @osdk/docs-spec-platform
 
+## 0.10.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1953.1
+
 ## 0.9.0
 
 ### Minor Changes
