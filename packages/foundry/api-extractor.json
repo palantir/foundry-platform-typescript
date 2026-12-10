@@ -20,6 +20,7 @@
     "@osdk/foundry.mediasets",
     "@osdk/foundry.models",
     "@osdk/foundry.notepad",
+    "@osdk/foundry.observability",
     "@osdk/foundry.ontologies",
     "@osdk/foundry.operations",
     "@osdk/foundry.orchestration",
