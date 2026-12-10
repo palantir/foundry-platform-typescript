@@ -100,6 +100,18 @@ export interface ExecuteAsyncQueryRequest {
 }
 
 /**
+ * Log Safety: UNSAFE
+ */
+export interface ExecuteAsyncV2QueryRequest {
+  query: FunctionIdentifier;
+  parameters: Record<ParameterId, DataValue | undefined>;
+  version?: FunctionVersion;
+  branch?: _Core.FoundryBranch;
+  latestVersionResolution?: LatestVersionResolution;
+  includePrerelease?: IncludePrerelease;
+}
+
+/**
  * Response from submitting a query for async execution.
  *
  * Log Safety: UNSAFE
@@ -160,11 +172,39 @@ export interface ExecutionSubmitted {
 }
 
 /**
+ * Identifies a function by its ontology and query API name, or by its function RID.
+ *
+ * Log Safety: UNSAFE
+ */
+export type FunctionIdentifier =
+  | ({ type: "rid" } & FunctionRidIdentifier)
+  | ({ type: "ontology" } & FunctionOntologyIdentifier);
+
+/**
+ * Identifies a function by its query API name within an ontology.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface FunctionOntologyIdentifier {
+  ontology: _Ontologies.OntologyIdentifier;
+  apiName: QueryApiName;
+}
+
+/**
  * The unique resource identifier of a Function, useful for interacting with other Foundry APIs.
  *
  * Log Safety: SAFE
  */
 export type FunctionRid = LooselyBrandedString<"FunctionRid">;
+
+/**
+ * Identifies a function by RID, including functions without a query API name.
+ *
+ * Log Safety: SAFE
+ */
+export interface FunctionRidIdentifier {
+  rid: FunctionRid;
+}
 
 /**
    * The version of the given Function, written <major>.<minor>.<patch>-<tag>, where -<tag> is optional.

@@ -2707,6 +2707,14 @@ export interface HumanReadableFormat {
 export type Icon = { type: "blueprint" } & BlueprintIcon;
 
 /**
+   * A client-generated random UUID that identifies one logical apply action request, so that the request can be
+retried without applying the action's Ontology edits more than once.
+   *
+   * Log Safety: SAFE
+   */
+export type IdempotencyKey = string;
+
+/**
  * Returns action types which reference the object type with the given rid as an input or product.
  *
  * Log Safety: SAFE
@@ -3250,6 +3258,26 @@ export type LinkTypeApiName = LooselyBrandedString<"LinkTypeApiName">;
 export type LinkTypeApiNames = Array<LinkTypeApiName>;
 
 /**
+   * The cardinality of a link type as a whole, as opposed to the cardinality of one side of the link type
+(see LinkTypeSideCardinality):
+
+ONE_TO_MANY: A link type defined by a foreign key property on an object type. This includes
+one-to-one link types.
+MANY_TO_MANY: A link type backed by a dataset containing pairs of object primary keys.
+OBJECT_BACKED: A link type backed by an object type that connects the two endpoint object types
+through many-to-one links. The backing object can hold additional metadata about the relationship.
+See object-backed links.
+UNKNOWN: The link type cardinality could not be determined.
+   *
+   * Log Safety: SAFE
+   */
+export type LinkTypeCardinality =
+  | "ONE_TO_MANY"
+  | "MANY_TO_MANY"
+  | "OBJECT_BACKED"
+  | "UNKNOWN";
+
+/**
  * The unique ID of a link type. To find the ID for your link type, check the Ontology Manager application.
  *
  * Log Safety: UNSAFE
@@ -3291,6 +3319,7 @@ export interface LinkTypeSideV2 {
   objectTypeApiName: ObjectTypeApiName;
   cardinality: LinkTypeSideCardinality;
   foreignKeyPropertyApiName?: PropertyApiName;
+  forward?: boolean;
   linkTypeRid: LinkTypeRid;
 }
 

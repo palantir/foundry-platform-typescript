@@ -58,8 +58,12 @@ const _apply: $FoundryPlatformMethod<
  * Note that a 200 HTTP status code only indicates that the request was received and processed by the server.
  * See the validation result in the response body to determine if the action was applied successfully.
  *
- * Note that [parameter default values](https://www.palantir.com/docs/foundry/action-types/parameters-default-value/) are not currently supported by
- * this endpoint.
+ * Omitted parameters use their configured [default values](https://www.palantir.com/docs/foundry/action-types/parameters-default-value/).
+ * Without a configured default, omitted scalar parameters resolve to null and list parameters resolve to empty lists.
+ * Passing null explicitly does not use the parameter's default value. The resolved values must pass action validation.
+ *
+ * For rules-based actions, a property edit configured to use a parameter writes the resolved parameter value.
+ * Omitting that parameter does not by itself preserve the property's existing value.
  *
  * @public
  *
@@ -114,8 +118,12 @@ const _applyAsync: $FoundryPlatformMethod<
  * Changes to objects or links stored in Object Storage V1 are eventually consistent and may take some time to be visible.
  * Edits to objects or links in Object Storage V2 will be visible immediately after the action completes.
  *
- * Note that [parameter default values](https://www.palantir.com/docs/foundry/action-types/parameters-default-value/) are not currently supported by
- * this endpoint.
+ * Omitted parameters use their configured [default values](https://www.palantir.com/docs/foundry/action-types/parameters-default-value/).
+ * Without a configured default, omitted scalar parameters resolve to null and list parameters resolve to empty lists.
+ * Passing null explicitly does not use the parameter's default value. The resolved values must pass action validation.
+ *
+ * For rules-based actions, a property edit configured to use a parameter writes the resolved parameter value.
+ * Omitting that parameter does not by itself preserve the property's existing value.
  *
  * @alpha
  *
@@ -167,6 +175,13 @@ const _applyBatch: $FoundryPlatformMethod<
  * Up to 20 actions may be applied in one call. Actions that only modify objects in Object Storage v2 and do not
  * call Functions may receive a higher limit.
  *
+ * Omitted parameters use their configured [default values](https://www.palantir.com/docs/foundry/action-types/parameters-default-value/).
+ * Without a configured default, omitted scalar parameters resolve to null and list parameters resolve to empty lists.
+ * Passing null explicitly does not use the parameter's default value. The resolved values must pass action validation.
+ *
+ * For rules-based actions, a property edit configured to use a parameter writes the resolved parameter value.
+ * Omitting that parameter does not by itself preserve the property's existing value.
+ *
  * Note that [notifications](https://www.palantir.com/docs/foundry/action-types/notifications/) are not currently supported by this endpoint.
  *
  * @public
@@ -202,6 +217,7 @@ const _applyWithOverrides: $FoundryPlatformMethod<
       transactionId?: _Ontologies.OntologyTransactionId | undefined;
       scenarioRid?: _Ontologies.OntologyScenarioRid | undefined;
       branch?: _Core.FoundryBranch | undefined;
+      idempotencyKey?: _Ontologies.IdempotencyKey | undefined;
       preview?: _Core.PreviewMode | undefined;
     },
   ) => Promise<_Ontologies.SyncApplyActionResponseV2>
@@ -228,6 +244,7 @@ export function applyWithOverrides(
       transactionId?: _Ontologies.OntologyTransactionId | undefined;
       scenarioRid?: _Ontologies.OntologyScenarioRid | undefined;
       branch?: _Core.FoundryBranch | undefined;
+      idempotencyKey?: _Ontologies.IdempotencyKey | undefined;
       preview?: _Core.PreviewMode | undefined;
     },
   ]

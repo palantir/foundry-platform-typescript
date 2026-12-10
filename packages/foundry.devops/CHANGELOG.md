@@ -1,5 +1,12 @@
 # @osdk/foundry.devops
 
+## 2.92.0
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/foundry.core@2.92.0
+
 ## 2.91.0
 
 ### Minor Changes

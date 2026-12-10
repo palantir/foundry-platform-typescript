@@ -260,6 +260,19 @@ export interface ExecuteAsyncQueryPermissionDenied {
 }
 
 /**
+ * Could not executeAsyncV2 the Query.
+ *
+ * Log Safety: SAFE
+ */
+export interface ExecuteAsyncV2QueryPermissionDenied {
+  errorCode: "PERMISSION_DENIED";
+  errorName: "ExecuteAsyncV2QueryPermissionDenied";
+  errorDescription: "Could not executeAsyncV2 the Query.";
+  errorInstanceId: string;
+  parameters: {};
+}
+
+/**
  * Could not execute the Query.
  *
  * Log Safety: UNSAFE
@@ -338,6 +351,23 @@ export interface FunctionNotSupportedWithTransaction {
 }
 
 /**
+ * The requested function version was not found on the selected branch.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface FunctionVersionNotFound {
+  errorCode: "NOT_FOUND";
+  errorName: "FunctionVersionNotFound";
+  errorDescription:
+    "The requested function version was not found on the selected branch.";
+  errorInstanceId: string;
+  parameters: {
+    functionRid: unknown;
+    functionVersion: unknown;
+  };
+}
+
+/**
  * Could not getByRid the Query.
  *
  * Log Safety: SAFE
@@ -405,16 +435,15 @@ export interface InvalidQueryParameterValue {
 }
 
 /**
-   * The combination of version, latestVersionResolution, and includePrerelease provided is not
-supported.
-   *
-   * Log Safety: SAFE
-   */
+ * The requested version or combination of version resolution parameters is invalid.
+ *
+ * Log Safety: SAFE
+ */
 export interface InvalidVersionResolutionParameters {
   errorCode: "INVALID_ARGUMENT";
   errorName: "InvalidVersionResolutionParameters";
   errorDescription:
-    "The combination of version, latestVersionResolution, and includePrerelease provided is not supported.";
+    "The requested version or combination of version resolution parameters is invalid.";
   errorInstanceId: string;
   parameters: {
     message: unknown;

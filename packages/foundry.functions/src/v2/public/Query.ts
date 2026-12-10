@@ -370,3 +370,52 @@ export function executeAsync(
 ): Promise<_Functions.ExecuteQueryAsyncResponse> {
   return $foundryPlatformFetch($ctx, _executeAsync, ...args);
 }
+
+const _executeAsyncV2: $FoundryPlatformMethod<
+  (
+    $body: _Functions.ExecuteAsyncV2QueryRequest,
+    $queryParams?: {
+      transactionId?: _Functions.TransactionId | undefined;
+      scenarioRid?: _Functions.ScenarioRid | undefined;
+      sdkPackageRid?: _Ontologies.SdkPackageRid | undefined;
+      sdkVersion?: _Ontologies.SdkVersion | undefined;
+      preview?: _Core.PreviewMode | undefined;
+    },
+    $headerParams?: {
+      attribution?: _Core.Attribution | undefined;
+      traceParent?: _Core.TraceParent | undefined;
+      traceState?: _Core.TraceState | undefined;
+    },
+  ) => Promise<_Functions.ExecuteQueryAsyncResponse>
+> = [1, "/v2/functions/queries/executeAsyncV2", 7];
+
+/**
+ * Submits a function for asynchronous execution. Identify the function by its ontology and query API name,
+ * or by its function RID. A RID can identify a function without a query API name. Returns the result if
+ * execution finishes immediately, or an execution ID to poll with `Execution.getResult`.
+ *
+ * @alpha
+ *
+ * Required Scopes: [api:functions-execute]
+ * URL: /v2/functions/queries/executeAsyncV2
+ */
+export function executeAsyncV2(
+  $ctx: $Client | $ClientContext | $OldClient | $OldClientContext,
+  ...args: [
+    $body: _Functions.ExecuteAsyncV2QueryRequest,
+    $queryParams?: {
+      transactionId?: _Functions.TransactionId | undefined;
+      scenarioRid?: _Functions.ScenarioRid | undefined;
+      sdkPackageRid?: _Ontologies.SdkPackageRid | undefined;
+      sdkVersion?: _Ontologies.SdkVersion | undefined;
+      preview?: _Core.PreviewMode | undefined;
+    },
+    $headerParams?: {
+      attribution?: _Core.Attribution | undefined;
+      traceParent?: _Core.TraceParent | undefined;
+      traceState?: _Core.TraceState | undefined;
+    },
+  ]
+): Promise<_Functions.ExecuteQueryAsyncResponse> {
+  return $foundryPlatformFetch($ctx, _executeAsyncV2, ...args);
+}

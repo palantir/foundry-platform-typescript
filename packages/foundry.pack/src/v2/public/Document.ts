@@ -107,6 +107,35 @@ export function get(
   return $foundryPlatformFetch($ctx, _get, ...args);
 }
 
+const _getBatch: $FoundryPlatformMethod<
+  (
+    $body: Array<_Pack.GetDocumentsBatchRequestElement>,
+    $queryParams?: { preview?: _Core.PreviewMode | undefined },
+  ) => Promise<_Pack.GetDocumentsBatchResponse>
+> = [1, "/v2/pack/documents/getBatch", 3];
+
+/**
+ * Gets multiple Documents in a single request. Provide an array of objects, each containing a `documentId`.
+ * Returns a response with a `data` map keyed by Document RID. Documents that do not exist or that the
+ * requesting user does not have permission to view are omitted from `data`.
+ *
+ * The maximum batch size for this endpoint is 100.
+ *
+ * @alpha
+ *
+ * Required Scopes: [api:pack-read]
+ * URL: /v2/pack/documents/getBatch
+ */
+export function getBatch(
+  $ctx: $Client | $ClientContext | $OldClient | $OldClientContext,
+  ...args: [
+    $body: Array<_Pack.GetDocumentsBatchRequestElement>,
+    $queryParams?: { preview?: _Core.PreviewMode | undefined },
+  ]
+): Promise<_Pack.GetDocumentsBatchResponse> {
+  return $foundryPlatformFetch($ctx, _getBatch, ...args);
+}
+
 const _search: $FoundryPlatformMethod<
   (
     $body: _Pack.SearchDocumentsRequest,
