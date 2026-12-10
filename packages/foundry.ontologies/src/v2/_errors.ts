@@ -307,6 +307,42 @@ export interface AggregationNestedObjectSetSizeExceededLimit {
 }
 
 /**
+   * An earlier request with the same idempotencyKey already succeeded, so the action was not applied again.
+actionRid is the operationId of the earlier request.
+   *
+   * Log Safety: SAFE
+   */
+export interface ApplyActionAlreadyCompleted {
+  errorCode: "CONFLICT";
+  errorName: "ApplyActionAlreadyCompleted";
+  errorDescription:
+    "An earlier request with the same idempotencyKey already succeeded, so the action was not applied again. actionRid is the operationId of the earlier request.";
+  errorInstanceId: string;
+  parameters: {
+    idempotencyKey: unknown;
+    actionRid: unknown;
+  };
+}
+
+/**
+   * An earlier request with the same idempotencyKey is still being processed, so the action was not applied again.
+Retry later with the same key to learn whether the earlier request succeeded.
+   *
+   * Log Safety: SAFE
+   */
+export interface ApplyActionAlreadyStarted {
+  errorCode: "CONFLICT";
+  errorName: "ApplyActionAlreadyStarted";
+  errorDescription:
+    "An earlier request with the same idempotencyKey is still being processed, so the action was not applied again. Retry later with the same key to learn whether the earlier request succeeded.";
+  errorInstanceId: string;
+  parameters: {
+    idempotencyKey: unknown;
+    actionRid: unknown;
+  };
+}
+
+/**
  * Log Safety: SAFE
  */
 export interface ApplyActionFailed {
@@ -1868,6 +1904,30 @@ export interface ObjectsModifiedConcurrently {
 }
 
 /**
+   * The action failed because a backing datasource of an edited object type was rebuilt during execution.
+Retrying the request may resolve this error. External write side effects may already have completed,
+even though the action failed. Only retry automatically if the action has no external write side
+effects or those effects are safe to repeat.
+If conflicts persist, consider running the action after datasource updates finish or reducing how
+often the datasource updates. Consider changing the action type to read committed isolation only
+if it meets the action's consistency requirements.
+   *
+   * Log Safety: UNSAFE
+   */
+export interface ObjectTypeDatasourceChanged {
+  errorCode: "CONFLICT";
+  errorName: "ObjectTypeDatasourceChanged";
+  errorDescription:
+    "The action failed because a backing datasource of an edited object type was rebuilt during execution. Retrying the request may resolve this error. External write side effects may already have completed, even though the action failed. Only retry automatically if the action has no external write side effects or those effects are safe to repeat. If conflicts persist, consider running the action after datasource updates finish or reducing how often the datasource updates. Consider changing the action type to read committed isolation only if it meets the action's consistency requirements.";
+  errorInstanceId: string;
+  parameters: {
+    functionRid: unknown;
+    functionVersion: unknown;
+    objectTypeRid: unknown;
+  };
+}
+
+/**
    * The request uses an object type derived property in a way that is not supported. This occurs when results
 are sorted by the derived property, when the object set is filtered on the derived property, or when the
 derived property is returned only because the request asked for all properties of the object type (rather
@@ -2663,6 +2723,25 @@ export interface UndecryptableValue {
   errorInstanceId: string;
   parameters: {
     value: unknown;
+  };
+}
+
+/**
+   * The operation does not support the cardinality of the supplied link type. Use one of the supported cardinalities
+listed in expectedLinkTypeCardinalities. If the list is empty, consult the operation's documentation for
+supported link type cardinalities.
+   *
+   * Log Safety: SAFE
+   */
+export interface UnexpectedLinkType {
+  errorCode: "INVALID_ARGUMENT";
+  errorName: "UnexpectedLinkType";
+  errorDescription:
+    "The operation does not support the cardinality of the supplied link type. Use one of the supported cardinalities listed in expectedLinkTypeCardinalities. If the list is empty, consult the operation's documentation for supported link type cardinalities.";
+  errorInstanceId: string;
+  parameters: {
+    linkTypeCardinality: unknown;
+    expectedLinkTypeCardinalities: unknown;
   };
 }
 

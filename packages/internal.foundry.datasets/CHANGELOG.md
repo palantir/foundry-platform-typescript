@@ -1,5 +1,16 @@
 # @osdk/internal.foundry.datasets
 
+## 2.92.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1953.0
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/internal.foundry.core@2.92.0
+
 ## 2.91.0
 
 ### Minor Changes

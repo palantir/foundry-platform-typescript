@@ -1193,6 +1193,20 @@ export interface GetDocumentContentsRequestBody {
 }
 
 /**
+ * Log Safety: SAFE
+ */
+export interface GetDocumentsBatchRequestElement {
+  documentId: DocumentRid;
+}
+
+/**
+ * Log Safety: UNSAFE
+ */
+export interface GetDocumentsBatchResponse {
+  data: Record<DocumentRid, Document>;
+}
+
+/**
  * Log Safety: UNSAFE
  */
 export interface GetOperationalVersionDocumentTypeRequest {

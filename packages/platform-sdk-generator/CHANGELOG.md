@@ -1,5 +1,16 @@
 # @osdk/platform-sdk-generator
 
+## 0.90.0
+
+### Minor Changes
+
+- 49fb617: Allow the generator to include the Foundry Observability namespace.
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/docs-spec-platform@0.9.0
+
 ## 0.89.0
 
 ### Minor Changes

@@ -131,6 +131,8 @@ export type {
   FolderRid,
   GetDocumentContentsRequest,
   GetDocumentContentsRequestBody,
+  GetDocumentsBatchRequestElement,
+  GetDocumentsBatchResponse,
   GetOperationalVersionDocumentTypeRequest,
   GetOperationalVersionResponse,
   GroupId,
