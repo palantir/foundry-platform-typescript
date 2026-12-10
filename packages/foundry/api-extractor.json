@@ -4,35 +4,8 @@
   "mainEntryPointFilePath": "./build/esm/index.d.ts",
   // A missing package here will cause a build failure.
   "bundledPackages": [
-    "@osdk/foundry.admin",
-    "@osdk/foundry.agents",
-    "@osdk/foundry.aipagents",
-    "@osdk/foundry.audit",
-    "@osdk/foundry.checkpoints",
-    "@osdk/foundry.connectivity",
-    "@osdk/foundry.core",
-    "@osdk/foundry.datahealth",
-    "@osdk/foundry.datasets",
-    "@osdk/foundry.filesystem",
-    "@osdk/foundry.functions",
-    "@osdk/foundry.geo",
-    "@osdk/foundry.languagemodels",
-    "@osdk/foundry.mediasets",
-    "@osdk/foundry.models",
-    "@osdk/foundry.notepad",
-    "@osdk/foundry.observability",
-    "@osdk/foundry.ontologies",
-    "@osdk/foundry.operations",
-    "@osdk/foundry.orchestration",
-    "@osdk/foundry.pack",
-    "@osdk/foundry.publicapis",
-    "@osdk/foundry.sqlqueries",
-    "@osdk/foundry.streams",
-    "@osdk/foundry.thirdpartyapplications",
-    "@osdk/foundry.widgets",
-    "@osdk/shared.client",
-    "@osdk/shared.client2",
-    "@osdk/shared.net.platformapi"
+    "@osdk/foundry.*",
+    "@osdk/shared.*"
   ],
   "apiReport": {
     "enabled": false
