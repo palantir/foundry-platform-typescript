@@ -1,5 +1,18 @@
 # @osdk/foundry.aipagents
 
+## 2.93.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1953.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/foundry.core@2.93.0
+  - @osdk/foundry.functions@2.93.0
+  - @osdk/foundry.ontologies@2.93.0
+
 ## 2.92.0
 
 ### Minor Changes

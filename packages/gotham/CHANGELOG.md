@@ -1,5 +1,20 @@
 # @osdk/gotham
 
+## 0.65.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1953.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/gotham.core@0.65.0
+  - @osdk/gotham.gaia@0.65.0
+  - @osdk/gotham.geojson@0.65.0
+  - @osdk/gotham.maprendering@0.65.0
+  - @osdk/gotham.targetworkbench@0.65.0
+
 ## 0.64.0
 
 ### Minor Changes
