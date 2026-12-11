@@ -1405,6 +1405,15 @@ importers:
       '@osdk/docs-spec-platform':
         specifier: workspace:*
         version: link:../docs-spec-platform
+      '@osdk/shared.client':
+        specifier: ^1.0.1
+        version: 1.0.1
+      '@osdk/shared.client2':
+        specifier: ^1.0.0
+        version: 1.0.0
+      '@osdk/shared.net.platformapi':
+        specifier: workspace:*
+        version: link:../shared.net.platformapi
       find-up:
         specifier: ^7.0.0
         version: 7.0.0
@@ -1420,6 +1429,9 @@ importers:
       tiny-invariant:
         specifier: ^1.3.3
         version: 1.3.3
+      typescript:
+        specifier: ^5.5.4
+        version: 5.5.4
       unist-util-visit:
         specifier: ^5.0.0
         version: 5.0.0
@@ -1445,9 +1457,6 @@ importers:
       '@types/yargs':
         specifier: ^17.0.29
         version: 17.0.32
-      typescript:
-        specifier: ^5.5.4
-        version: 5.5.4
 
   packages/shared.net.platformapi:
     dependencies:

@@ -271,6 +271,8 @@ function getTsconfigOptions(baseTsconfigPath, opts) {
  * @param {{
  *  customTsconfigExcludes?: string[],
  *  tsVersion?: typeof LATEST_TYPESCRIPT_DEP,
+ *  runtimeTypescript?: boolean,
+ *  extraFiles?: string[],
  *  vitest?: boolean,
  *  packageSubpaths?: string[]
  * }} options
@@ -296,7 +298,9 @@ function standardPackageRules(shared, options, hasDist = false) {
         requireDependency({
           ...shared,
           options: {
-            devDependencies: { typescript: options.tsVersion },
+            [options.runtimeTypescript ? "dependencies" : "devDependencies"]: {
+              typescript: options.tsVersion,
+            },
           },
         }),
       ]
@@ -372,6 +376,7 @@ function standardPackageRules(shared, options, hasDist = false) {
 
             // fallback entries for "submodule imports" in legacy projects
             "*.d.ts",
+            ...(options.extraFiles ?? []),
           ],
 
           module: "./build/esm/index.js",
@@ -440,6 +445,8 @@ export default {
     }, {
       ...DEFAULT_STANDARD_PACKAGE_OPTIONS,
       vitest: true,
+      runtimeTypescript: true,
+      extraFiles: ["resources"],
     }),
 
     ...versionedPackages.flatMap(({ name, packageSubpaths }) =>
