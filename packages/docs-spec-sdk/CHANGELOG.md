@@ -1,5 +1,11 @@
 # @osdk/docs-spec-sdk
 
+## 0.24.0
+
+### Minor Changes
+
+- Restore the version sequence after an incorrect reset and republish the current SDK documentation.
+
 ## 0.23.0
 
 ### Minor Changes

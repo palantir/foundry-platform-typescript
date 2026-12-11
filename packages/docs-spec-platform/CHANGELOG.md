@@ -1,5 +1,11 @@
 # @osdk/docs-spec-platform
 
+## 0.70.0
+
+### Minor Changes
+
+- Restore the version sequence after an incorrect reset and publish the current generated documentation for API version 1.1953.1.
+
 ## 0.10.0
 
 ### Minor Changes
