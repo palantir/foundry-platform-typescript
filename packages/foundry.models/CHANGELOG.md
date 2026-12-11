@@ -1,5 +1,20 @@
 # @osdk/foundry.models
 
+## 2.94.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1953.2
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/foundry.connectivity@2.94.0
+  - @osdk/foundry.core@2.94.0
+  - @osdk/foundry.filesystem@2.94.0
+  - @osdk/foundry.ontologies@2.94.0
+  - @osdk/foundry.orchestration@2.94.0
+
 ## 2.93.0
 
 ### Minor Changes
