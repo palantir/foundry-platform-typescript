@@ -1,5 +1,11 @@
 # @osdk/platform-sdk-generator
 
+## 0.92.0
+
+### Minor Changes
+
+- 23b95c5: Add a packaged check command that generates and type-checks platform SDKs and documentation from a caller-provided specification file
+
 ## 0.91.0
 
 ### Patch Changes
