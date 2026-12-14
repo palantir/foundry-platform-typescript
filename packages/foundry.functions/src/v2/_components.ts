@@ -526,18 +526,6 @@ export type ScenarioRid = LooselyBrandedString<"ScenarioRid">;
 /**
  * Log Safety: UNSAFE
  */
-export interface StreamingExecuteEventsQueryRequest {
-  ontology?: _Ontologies.OntologyIdentifier;
-  parameters: Record<ParameterId, DataValue | undefined>;
-  version?: FunctionVersion;
-  branch?: _Core.FoundryBranch;
-  latestVersionResolution?: LatestVersionResolution;
-  includePrerelease?: IncludePrerelease;
-}
-
-/**
- * Log Safety: UNSAFE
- */
 export interface StreamingExecuteQueryRequest {
   ontology?: _Ontologies.OntologyIdentifier;
   parameters: Record<ParameterId, DataValue | undefined>;

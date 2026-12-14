@@ -85,6 +85,7 @@ const _launch: $FoundryPlatformMethod<
     modelStudioRid: _Models.ModelStudioRid,
     $queryParams?: {
       branch?: _Core.FoundryBranch | undefined;
+      resumeFromCheckpointRid?: _Models.ModelStudioCheckpointRid | undefined;
       preview?: _Core.PreviewMode | undefined;
     },
   ) => Promise<_Models.ModelStudioRun>
@@ -105,6 +106,7 @@ export function launch(
 
     $queryParams?: {
       branch?: _Core.FoundryBranch | undefined;
+      resumeFromCheckpointRid?: _Models.ModelStudioCheckpointRid | undefined;
       preview?: _Core.PreviewMode | undefined;
     },
   ]

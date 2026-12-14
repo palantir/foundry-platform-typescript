@@ -19,6 +19,30 @@ export type LooselyBrandedString<T extends string> = string & {
 };
 
 /**
+   * The run cannot resume from this checkpoint. Omit resumeFromCheckpointRid to start a fresh run,
+or use the reason to decide how to proceed.
+
+CHECKPOINT_EXPIRED: Select an unexpired checkpoint.
+CONFIG_VERSION_CHANGED: Select a checkpoint from a run that used the latest configuration version on this branch.
+CHECKPOINT_ARTIFACTS_UNAVAILABLE: Select a checkpoint whose saved training artifacts are available.
+SOURCE_INPUTS_UNAVAILABLE: Select a checkpoint whose original input versions or snapshots are still available.
+TRAINER_DOES_NOT_SUPPORT_RESUME: This trainer version requires a fresh run. Omit resumeFromCheckpointRid.
+   *
+   * Log Safety: SAFE
+   */
+export interface CannotResumeModelStudioCheckpoint {
+  errorCode: "INVALID_ARGUMENT";
+  errorName: "CannotResumeModelStudioCheckpoint";
+  errorDescription:
+    "The run cannot resume from this checkpoint. Omit resumeFromCheckpointRid to start a fresh run, or use the reason to decide how to proceed.  CHECKPOINT_EXPIRED: Select an unexpired checkpoint. CONFIG_VERSION_CHANGED: Select a checkpoint from a run that used the latest configuration version on this branch. CHECKPOINT_ARTIFACTS_UNAVAILABLE: Select a checkpoint whose saved training artifacts are available. SOURCE_INPUTS_UNAVAILABLE: Select a checkpoint whose original input versions or snapshots are still available. TRAINER_DOES_NOT_SUPPORT_RESUME: This trainer version requires a fresh run. Omit resumeFromCheckpointRid.";
+  errorInstanceId: string;
+  parameters: {
+    resumeFromCheckpointRid: unknown;
+    reason: unknown;
+  };
+}
+
+/**
  * Thrown when conda solve fails for the provided input packages.
  *
  * Log Safety: UNSAFE
@@ -415,6 +439,22 @@ export interface InvalidModelApi {
 }
 
 /**
+ * The checkpoint does not belong to a run of this Model Studio configuration and branch.
+ *
+ * Log Safety: SAFE
+ */
+export interface InvalidModelStudioCheckpoint {
+  errorCode: "INVALID_ARGUMENT";
+  errorName: "InvalidModelStudioCheckpoint";
+  errorDescription:
+    "The checkpoint does not belong to a run of this Model Studio configuration and branch.";
+  errorInstanceId: string;
+  parameters: {
+    resumeFromCheckpointRid: unknown;
+  };
+}
+
+/**
  * The request to create a Model Studio contains invalid arguments.
  *
  * Log Safety: SAFE
@@ -584,6 +624,21 @@ export interface ModelNotFound {
   errorInstanceId: string;
   parameters: {
     modelRid: unknown;
+  };
+}
+
+/**
+ * The requested training checkpoint could not be found.
+ *
+ * Log Safety: SAFE
+ */
+export interface ModelStudioCheckpointNotFound {
+  errorCode: "NOT_FOUND";
+  errorName: "ModelStudioCheckpointNotFound";
+  errorDescription: "The requested training checkpoint could not be found.";
+  errorInstanceId: string;
+  parameters: {
+    resumeFromCheckpointRid: unknown;
   };
 }
 

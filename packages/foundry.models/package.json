@@ -1,6 +1,6 @@
 {
   "name": "@osdk/foundry.models",
-  "version": "2.93.0",
+  "version": "2.94.0",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -32,9 +32,11 @@
     "transpile": "monorepo.tool.transpile"
   },
   "dependencies": {
+    "@osdk/foundry.agents": "workspace:*",
     "@osdk/foundry.connectivity": "workspace:*",
     "@osdk/foundry.core": "workspace:*",
     "@osdk/foundry.filesystem": "workspace:*",
+    "@osdk/foundry.functions": "workspace:*",
     "@osdk/foundry.ontologies": "workspace:*",
     "@osdk/foundry.orchestration": "workspace:*",
     "@osdk/shared.client": "^1.0.1",
@@ -62,7 +64,7 @@
   "sls": {
     "dependencies": {
       "com.palantir.foundry.api:api-gateway": {
-        "minVersion": "1.1953.1",
+        "minVersion": "1.1961.1",
         "maxVersion": "1.x.x",
         "optional": false
       }

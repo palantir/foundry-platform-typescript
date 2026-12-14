@@ -40,6 +40,13 @@ export interface AndLogFilter {
 }
 
 /**
+ * The execution ran on the default branch.
+ *
+ * Log Safety: SAFE
+ */
+export interface DefaultExecutionBranch {}
+
+/**
  * Matches executions where the specified field equals the value exactly.
  *
  * Log Safety: UNSAFE
@@ -65,7 +72,17 @@ export interface Execution {
   startTime: string;
   duration: _Core.Duration;
   callerRid?: string;
+  branch?: ExecutionBranch;
 }
+
+/**
+ * The branch an execution ran on.
+ *
+ * Log Safety: UNSAFE
+ */
+export type ExecutionBranch =
+  | ({ type: "default" } & DefaultExecutionBranch)
+  | ({ type: "branch" } & FoundryExecutionBranch);
 
 /**
    * The Execution property being filtered. Each field supports a specific set of operators:
@@ -78,6 +95,11 @@ resourceVersion (string): eq, in
 failureReason (string): eq, in
 foundryTraceId (string): eq, in
 traceOwningRid (string): eq, in
+branch (string): eq, in, isNull. The Foundry branch, specified as either its RID or dataset
+branch identifier. Other branch names, including main and master, match the default branch.
+RIDs and dataset branch identifiers that cannot be found are rejected with FoundryBranchNotFound.
+isNull matches executions with no recorded branch. Omit this field to include executions from all
+branches.
    *
    * Log Safety: SAFE
    */
@@ -89,7 +111,8 @@ export type ExecutionField =
   | "resourceVersion"
   | "failureReason"
   | "foundryTraceId"
-  | "traceOwningRid";
+  | "traceOwningRid"
+  | "branch";
 
 /**
    * Filter for execution search. Operators (eq, gte, lte, in, isNull) are the
@@ -116,6 +139,15 @@ export type ExecutionFilter =
  * Log Safety: SAFE
  */
 export type ExecutionStatus = "SUCCEEDED" | "FAILED";
+
+/**
+ * The execution ran on a Foundry branch other than the default branch.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface FoundryExecutionBranch {
+  branch: _Core.FoundryBranch;
+}
 
 /**
  * Log Safety: SAFE

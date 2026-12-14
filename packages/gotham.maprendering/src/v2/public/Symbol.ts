@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import type * as _Core from "@osdk/gotham.core/v2";
 import type {
   SharedClient as $OldClient,
   SharedClientContext as $OldClientContext,
@@ -32,7 +31,7 @@ import type * as _MapRendering from "../_components.js";
 const _generic: $PlatformMethod<
   (
     symbolId: _MapRendering.MrsGenericSymbolId,
-    $queryParams: { size: number; preview?: _Core.PreviewMode | undefined },
+    $queryParams: { size: number },
   ) => Promise<Response>
 > = [
   0,
@@ -43,7 +42,7 @@ const _generic: $PlatformMethod<
 ];
 
 /**
- * @beta
+ * @public
  *
  * Required Scopes: [api:map-read]
  * URL: /v2/mapRendering/symbols/{symbolId}/generic
@@ -53,7 +52,7 @@ export function generic(
   ...args: [
     symbolId: _MapRendering.MrsGenericSymbolId,
 
-    $queryParams: { size: number; preview?: _Core.PreviewMode | undefined },
+    $queryParams: { size: number },
   ]
 ): Promise<Response> {
   return $platformFetch($ctx, _generic, ...args);
