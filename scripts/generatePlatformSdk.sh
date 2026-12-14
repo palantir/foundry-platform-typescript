@@ -23,9 +23,7 @@ OUT_PATH="${SCRIPT_DIR}/../packages/"
 $CODE_GENERATOR generate \
     --inputFile "${IR_JSON}" \
     --manifestFile "${OPENAPI_MANIFEST_YML}" \
-    --outputDir "${OUT_PATH}" \
-    --deprecatedFile "${SCRIPT_DIR}/../packages/deprecated/internal.foundry.core/core.json" \
-    --deprecatedFile "${SCRIPT_DIR}/../packages/deprecated/foundry.core/core.json"
+    --outputDir "${OUT_PATH}"
 
 echo
 echo pnpm install to make align deps
