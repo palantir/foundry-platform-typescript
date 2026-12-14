@@ -39,7 +39,7 @@ const _list: $FoundryPlatformMethod<
 /**
  * List the tags applied to a resource.
  *
- * @alpha
+ * @beta
  *
  * Required Scopes: [api:filesystem-read]
  * URL: /v2/filesystem/resources/{resourceRid}/tags
@@ -66,7 +66,7 @@ const _add: $FoundryPlatformMethod<
 /**
  * Apply tags to a resource.
  *
- * @alpha
+ * @beta
  *
  * Required Scopes: [api:filesystem-write]
  * URL: /v2/filesystem/resources/{resourceRid}/tags/add
@@ -93,7 +93,7 @@ const _remove: $FoundryPlatformMethod<
 /**
  * Remove tags from a resource.
  *
- * @alpha
+ * @beta
  *
  * Required Scopes: [api:filesystem-write]
  * URL: /v2/filesystem/resources/{resourceRid}/tags/remove

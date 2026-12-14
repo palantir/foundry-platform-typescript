@@ -15,9 +15,17 @@
  */
 
 export type {
+  AgentFunctionNotFoundError,
+  AgentFunctionNotTypeScriptV2Error,
+  AgentInput,
+  AgentInputNotFoundError,
+  AgentNotBackedByDurableFunctionError,
+  AgentRid,
+  AgentVersion,
   BooleanParameter,
   BooleanType,
   ChangelogTooLongError,
+  CheckpointProgressUnit,
   ColumnName,
   ColumnTypeSpecId,
   ConnectionRid,
@@ -58,7 +66,12 @@ export type {
   ExperimentTagText,
   FieldValidationError,
   FloatType,
+  FunctionInput,
+  FunctionInputNotFoundError,
+  FunctionRid,
+  FunctionVersion,
   GpuType,
+  GroupOfInput,
   InconsistentArrayDimensionsError,
   InferenceInputErrorType,
   InputAlias,
@@ -71,6 +84,7 @@ export type {
   InvalidWorkerConfigInputTypeError,
   JsonSchemaValidationError,
   ListLiveDeploymentsResponse,
+  ListModelStudioCheckpointsResponse,
   ListModelStudioConfigVersionsResponse,
   ListModelStudioRunsResponse,
   ListModelStudioTrainersResponse,
@@ -108,10 +122,17 @@ export type {
   ModelFunctionFunctionRid,
   ModelFunctionFunctionVersion,
   ModelFunctionIsRowWise,
+  ModelInput,
+  ModelInputAlsoOutputError,
+  ModelInputVersionNotFoundError,
   ModelName,
   ModelOutput,
   ModelRid,
   ModelStudio,
+  ModelStudioCheckpoint,
+  ModelStudioCheckpointProgressValue,
+  ModelStudioCheckpointResumeFailureReason,
+  ModelStudioCheckpointRid,
   ModelStudioConfigRid,
   ModelStudioConfigVersion,
   ModelStudioConfigVersionName,
@@ -139,6 +160,8 @@ export type {
   ModelVersionSource,
   MultipleColumnsNotAllowedForTrainerError,
   MultiplePropertiesNotAllowedForTrainerError,
+  NoCommittedTransactionsForDatasetError,
+  OneOfInput,
   OntologyRid,
   OtherValidationError,
   OutputAlias,
@@ -197,12 +220,17 @@ export type {
   TypeMismatchError,
   UnknownColumnSpecIdInConfigColumnMappingError,
   UnknownInputNameError,
+  UnsupportedAgentFunctionArtifactError,
   UnsupportedDatasetFieldTypeError,
+  UnsupportedFunctionInputError,
+  UnsupportedFunctionInputReason,
+  UnsupportedModelInputSourceError,
   UnsupportedType,
   UnsupportedTypeError,
   UnsupportedTypeParamValue,
 } from "./_components.js";
 export type {
+  CannotResumeModelStudioCheckpoint,
   CondaSolveFailureForProvidedPackages,
   CreateConfigValidationError,
   CreateLiveDeploymentPermissionDenied,
@@ -228,6 +256,7 @@ export type {
   InvalidFunctionApiName,
   InvalidGpuCount,
   InvalidModelApi,
+  InvalidModelStudioCheckpoint,
   InvalidModelStudioCreateRequest,
   JsonExperimentArtifactTablePermissionDenied,
   JsonExperimentSeriesPermissionDenied,
@@ -239,6 +268,7 @@ export type {
   ModelExperimentNotFound,
   ModelFunctionNotFound,
   ModelNotFound,
+  ModelStudioCheckpointNotFound,
   ModelStudioConfigVersionNotFound,
   ModelStudioNotFound,
   ModelStudioTrainerNotFound,
@@ -266,6 +296,7 @@ export * as LiveDeployments from "./public/LiveDeployment.js";
 export * as Models from "./public/Model.js";
 export * as ModelFunctions from "./public/ModelFunction.js";
 export * as ModelStudios from "./public/ModelStudio.js";
+export * as ModelStudioCheckpoints from "./public/ModelStudioCheckpoint.js";
 export * as ModelStudioConfigVersions from "./public/ModelStudioConfigVersion.js";
 export * as ModelStudioRuns from "./public/ModelStudioRun.js";
 export * as ModelStudioTrainers from "./public/ModelStudioTrainer.js";
