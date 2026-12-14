@@ -14,15 +14,84 @@
  * limitations under the License.
  */
 
+import type * as _Agents from "@osdk/foundry.agents/v2";
 import type * as _Connectivity from "@osdk/foundry.connectivity/v2";
 import type * as _Core from "@osdk/foundry.core/v2";
 import type * as _Filesystem from "@osdk/foundry.filesystem/v2";
+import type * as _Functions from "@osdk/foundry.functions/v2";
 import type * as _Ontologies from "@osdk/foundry.ontologies/v2";
 import type * as _Orchestration from "@osdk/foundry.orchestration/v2";
 
 export type LooselyBrandedString<T extends string> = string & {
   __LOOSE_BRAND?: T;
 };
+
+/**
+ * The function backing the selected agent could not be found.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface AgentFunctionNotFoundError {
+  functionRid: _Functions.FunctionRid;
+  functionVersion: _Functions.FunctionVersion;
+}
+
+/**
+ * The function backing the selected agent must be a TypeScript v2 function.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface AgentFunctionNotTypeScriptV2Error {
+  functionRid: _Functions.FunctionRid;
+  functionVersion: _Functions.FunctionVersion;
+  message: string;
+}
+
+/**
+ * A published agent backed by a durable function.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface AgentInput {
+  agentRid: _Agents.AgentRid;
+  agentVersion: _Agents.AgentVersion;
+}
+
+/**
+ * The selected agent or agent version could not be found.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface AgentInputNotFoundError {
+  agentRid: _Agents.AgentRid;
+  agentVersion: _Agents.AgentVersion;
+}
+
+/**
+ * The selected agent must be backed by a durable function.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface AgentNotBackedByDurableFunctionError {
+  agentRid: _Agents.AgentRid;
+  agentVersion: _Agents.AgentVersion;
+  message: string;
+}
+
+/**
+ * The unique resource identifier of an Agent. Can be used to interact with other Foundry APIs.
+ *
+ * Log Safety: SAFE
+ */
+export type AgentRid = LooselyBrandedString<"AgentRid">;
+
+/**
+   * Identifies a version of an Agent. Written <major>.<minor>.<patch>-<tag>, where -<tag> is optional.
+Examples: 1.2.3, 1.2.3-rc1.
+   *
+   * Log Safety: UNSAFE
+   */
+export type AgentVersion = LooselyBrandedString<"AgentVersion">;
 
 /**
  * A boolean parameter value.
@@ -47,6 +116,13 @@ export interface ChangelogTooLongError {
   maxLength: number;
   actualLength: number;
 }
+
+/**
+ * Trainers that save by epoch report EPOCH. In environments that support step-based checkpoints, trainers that save by optimizer step report STEP and the global optimizer step count.
+ *
+ * Log Safety: SAFE
+ */
+export type CheckpointProgressUnit = "EPOCH" | "STEP";
 
 /**
  * The name of a column in a dataset.
@@ -80,6 +156,7 @@ export type CreateConfigValidationFailureReason =
     type: "outputResourceInDifferentProject";
   } & OutputResourceInDifferentProjectError)
   | ({ type: "other" } & OtherValidationError)
+  | ({ type: "unsupportedFunctionInput" } & UnsupportedFunctionInputError)
   | ({ type: "missingWorkerConfigOutput" } & MissingWorkerConfigOutputError)
   | ({
     type: "missingRequiredDatasetColumn";
@@ -87,12 +164,33 @@ export type CreateConfigValidationFailureReason =
   | ({
     type: "multiplePropertiesNotAllowedForTrainer";
   } & MultiplePropertiesNotAllowedForTrainerError)
+  | ({
+    type: "unsupportedAgentFunctionArtifact";
+  } & UnsupportedAgentFunctionArtifactError)
   | ({ type: "fieldValidationFailure" } & FieldValidationError)
-  | ({ type: "unsupportedDatasetFieldType" } & UnsupportedDatasetFieldTypeError)
-  | ({ type: "changelogTooLong" } & ChangelogTooLongError)
+  | ({ type: "unsupportedModelInputSource" } & UnsupportedModelInputSourceError)
   | ({
     type: "unknownColumnSpecIdInConfigColumnMapping";
   } & UnknownColumnSpecIdInConfigColumnMappingError)
+  | ({
+    type: "noCommittedTransactionsForDataset";
+  } & NoCommittedTransactionsForDatasetError)
+  | ({
+    type: "invalidWorkerConfigInputType";
+  } & InvalidWorkerConfigInputTypeError)
+  | ({ type: "agentFunctionNotFound" } & AgentFunctionNotFoundError)
+  | ({ type: "agentInputNotFound" } & AgentInputNotFoundError)
+  | ({ type: "modelInputAlsoOutput" } & ModelInputAlsoOutputError)
+  | ({
+    type: "agentNotBackedByDurableFunction";
+  } & AgentNotBackedByDurableFunctionError)
+  | ({ type: "functionInputNotFound" } & FunctionInputNotFoundError)
+  | ({ type: "modelInputVersionNotFound" } & ModelInputVersionNotFoundError)
+  | ({ type: "unsupportedDatasetFieldType" } & UnsupportedDatasetFieldTypeError)
+  | ({
+    type: "agentFunctionNotTypeScriptV2";
+  } & AgentFunctionNotTypeScriptV2Error)
+  | ({ type: "changelogTooLong" } & ChangelogTooLongError)
   | ({
     type: "multipleColumnsNotAllowedForTrainer";
   } & MultipleColumnsNotAllowedForTrainerError)
@@ -100,9 +198,6 @@ export type CreateConfigValidationFailureReason =
     type: "missingWorkerConfigInputDatasetColumnMapping";
   } & MissingWorkerConfigInputDatasetColumnMappingError)
   | ({ type: "datasetSchemaNotFound" } & DatasetSchemaNotFoundError)
-  | ({
-    type: "invalidWorkerConfigInputType";
-  } & InvalidWorkerConfigInputTypeError)
   | ({ type: "missingWorkerConfigInput" } & MissingWorkerConfigInputError)
   | ({
     type: "missingWorkerConfigInputObjectSetPropertyMapping";
@@ -435,6 +530,41 @@ export interface FieldValidationError {
 export interface FloatType {}
 
 /**
+ * A function version used by the trainer, such as a GRPO scoring function.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface FunctionInput {
+  functionRid: _Functions.FunctionRid;
+  functionVersion: _Functions.FunctionVersion;
+}
+
+/**
+ * The selected function or function version could not be found.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface FunctionInputNotFoundError {
+  functionRid: _Functions.FunctionRid;
+  functionVersion: _Functions.FunctionVersion;
+}
+
+/**
+ * The unique resource identifier of a Function, useful for interacting with other Foundry APIs.
+ *
+ * Log Safety: SAFE
+ */
+export type FunctionRid = LooselyBrandedString<"FunctionRid">;
+
+/**
+   * The version of the given Function, written <major>.<minor>.<patch>-<tag>, where -<tag> is optional.
+Examples: 1.2.3, 1.2.3-rc1.
+   *
+   * Log Safety: UNSAFE
+   */
+export type FunctionVersion = LooselyBrandedString<"FunctionVersion">;
+
+/**
  * The specific type of GPU hardware to use.
  *
  * Log Safety: SAFE
@@ -451,6 +581,15 @@ export type GpuType =
   | "L40S"
   | "T4"
   | "V100";
+
+/**
+ * Configures a group of inputs from the trainer's input specification.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface GroupOfInput {
+  inputs: Record<InputAlias, ModelStudioInput>;
+}
 
 /**
  * Array elements have inconsistent dimensions.
@@ -561,6 +700,14 @@ export interface JsonSchemaValidationError {
  */
 export interface ListLiveDeploymentsResponse {
   data: Array<LiveDeployment>;
+}
+
+/**
+ * Log Safety: UNSAFE
+ */
+export interface ListModelStudioCheckpointsResponse {
+  data: Array<ModelStudioCheckpoint>;
+  nextPageToken?: _Core.PageToken;
 }
 
 /**
@@ -901,6 +1048,34 @@ export type ModelFunctionFunctionVersion = LooselyBrandedString<
 export type ModelFunctionIsRowWise = boolean;
 
 /**
+ * A published model used as an input, such as the starting model for another fine-tuning run.
+ *
+ * Log Safety: SAFE
+ */
+export interface ModelInput {
+  modelRid: ModelRid;
+}
+
+/**
+ * The same model was selected as both an input and an output.
+ *
+ * Log Safety: SAFE
+ */
+export interface ModelInputAlsoOutputError {
+  modelRid: ModelRid;
+}
+
+/**
+ * The input model has no published version on the selected branch or its default branch.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface ModelInputVersionNotFoundError {
+  modelRid: ModelRid;
+  branchName: _Core.BranchName;
+}
+
+/**
  * Log Safety: UNSAFE
  */
 export type ModelName = LooselyBrandedString<"ModelName">;
@@ -929,6 +1104,45 @@ export interface ModelStudio {
   folderRid: _Filesystem.FolderRid;
   createdTime: _Core.CreatedTime;
 }
+
+/**
+ * Log Safety: SAFE
+ */
+export interface ModelStudioCheckpoint {
+  rid: ModelStudioCheckpointRid;
+  createdTime: _Core.CreatedTime;
+  expiresTime?: string;
+  progressUnit: CheckpointProgressUnit;
+  progressValue: ModelStudioCheckpointProgressValue;
+}
+
+/**
+ * Total epochs or optimizer steps completed, including progress before the run resumed. Compare values only when their progressUnit is the same.
+ *
+ * Log Safety: SAFE
+ */
+export type ModelStudioCheckpointProgressValue = string;
+
+/**
+ * The reason a Model Studio run cannot resume from a checkpoint.
+ *
+ * Log Safety: SAFE
+ */
+export type ModelStudioCheckpointResumeFailureReason =
+  | "CHECKPOINT_EXPIRED"
+  | "CONFIG_VERSION_CHANGED"
+  | "CHECKPOINT_ARTIFACTS_UNAVAILABLE"
+  | "SOURCE_INPUTS_UNAVAILABLE"
+  | "TRAINER_DOES_NOT_SUPPORT_RESUME";
+
+/**
+ * The Resource Identifier (RID) of a Model Studio training checkpoint.
+ *
+ * Log Safety: SAFE
+ */
+export type ModelStudioCheckpointRid = LooselyBrandedString<
+  "ModelStudioCheckpointRid"
+>;
 
 /**
  * The Resource Identifier (RID) of a Model Studio Configuration.
@@ -973,7 +1187,13 @@ export type ModelStudioConfigVersionNumber = number;
  *
  * Log Safety: UNSAFE
  */
-export type ModelStudioInput = { type: "dataset" } & DatasetInput;
+export type ModelStudioInput =
+  | ({ type: "oneOf" } & OneOfInput)
+  | ({ type: "agent" } & AgentInput)
+  | ({ type: "function" } & FunctionInput)
+  | ({ type: "model" } & ModelInput)
+  | ({ type: "groupOf" } & GroupOfInput)
+  | ({ type: "dataset" } & DatasetInput);
 
 /**
  * Output specification for a Model Studio configuration.
@@ -998,6 +1218,7 @@ export interface ModelStudioRun {
   jobRid: ModelStudioRunJobRid;
   configVersion: ModelStudioConfigVersionNumber;
   startedBy: _Core.CreatedBy;
+  resumedFromCheckpointRid?: ModelStudioCheckpointRid;
   startedTime: _Core.CreatedTime;
   buildStatus?: _Orchestration.BuildStatus;
   resolvedOutputs: Record<OutputAlias, ModelStudioRunOutput>;
@@ -1184,6 +1405,26 @@ export interface MultipleColumnsNotAllowedForTrainerError {
 export interface MultiplePropertiesNotAllowedForTrainerError {
   objectSetRid: string;
   propertyTypeSpecId: string;
+}
+
+/**
+ * The input dataset has no committed transactions on the selected branch.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface NoCommittedTransactionsForDatasetError {
+  datasetRid: _Core.DatasetRid;
+  branchName?: _Core.BranchName;
+}
+
+/**
+ * Selects one of the alternatives in the trainer's input specification.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface OneOfInput {
+  alias: InputAlias;
+  input: ModelStudioInput;
 }
 
 /**
@@ -1736,6 +1977,17 @@ export interface UnknownInputNameError {
 }
 
 /**
+ * The artifact for the function backing the selected agent is unsupported.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface UnsupportedAgentFunctionArtifactError {
+  functionRid: _Functions.FunctionRid;
+  functionVersion: _Functions.FunctionVersion;
+  message: string;
+}
+
+/**
  * A dataset field has a type that is not supported by the trainer.
  *
  * Log Safety: UNSAFE
@@ -1744,6 +1996,35 @@ export interface UnsupportedDatasetFieldTypeError {
   datasetRid: _Core.DatasetRid;
   fieldName?: string;
   fieldType: string;
+}
+
+/**
+ * The selected function declares source access or Ontology edits.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface UnsupportedFunctionInputError {
+  functionRid: _Functions.FunctionRid;
+  functionVersion: _Functions.FunctionVersion;
+  reason: UnsupportedFunctionInputReason;
+  message: string;
+}
+
+/**
+ * The capability that prevents a function from being used as a training input.
+ *
+ * Log Safety: SAFE
+ */
+export type UnsupportedFunctionInputReason = "SOURCE_ACCESS" | "ONTOLOGY_EDITS";
+
+/**
+ * The input model version was produced by a trainer that this input does not support.
+ *
+ * Log Safety: SAFE
+ */
+export interface UnsupportedModelInputSourceError {
+  modelRid: ModelRid;
+  modelVersionRid: ModelVersionRid;
 }
 
 /**

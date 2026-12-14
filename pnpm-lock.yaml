@@ -692,6 +692,9 @@ importers:
 
   packages/foundry.models:
     dependencies:
+      '@osdk/foundry.agents':
+        specifier: workspace:*
+        version: link:../foundry.agents
       '@osdk/foundry.connectivity':
         specifier: workspace:*
         version: link:../foundry.connectivity
@@ -701,6 +704,9 @@ importers:
       '@osdk/foundry.filesystem':
         specifier: workspace:*
         version: link:../foundry.filesystem
+      '@osdk/foundry.functions':
+        specifier: workspace:*
+        version: link:../foundry.functions
       '@osdk/foundry.ontologies':
         specifier: workspace:*
         version: link:../foundry.ontologies

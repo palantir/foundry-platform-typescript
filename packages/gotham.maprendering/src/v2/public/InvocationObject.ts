@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import type * as _Core from "@osdk/gotham.core/v2";
 import type {
   SharedClient as $OldClient,
   SharedClientContext as $OldClientContext,
@@ -32,22 +31,18 @@ import type * as _MapRendering from "../_components.js";
 const _render: $PlatformMethod<
   (
     $body: _MapRendering.RenderInvocationObjectRequest,
-    $queryParams?: { preview?: _Core.PreviewMode | undefined },
   ) => Promise<_MapRendering.RenderObjectsResponse>
-> = [2, "/v2/mapRendering/invocationObject/render", 3];
+> = [2, "/v2/mapRendering/invocationObject/render", 1];
 
 /**
- * @beta
+ * @public
  *
  * Required Scopes: [api:map-read]
  * URL: /v2/mapRendering/invocationObject/render
  */
 export function render(
   $ctx: $Client | $ClientContext | $OldClient | $OldClientContext,
-  ...args: [
-    $body: _MapRendering.RenderInvocationObjectRequest,
-    $queryParams?: { preview?: _Core.PreviewMode | undefined },
-  ]
+  ...args: [$body: _MapRendering.RenderInvocationObjectRequest]
 ): Promise<_MapRendering.RenderObjectsResponse> {
   return $platformFetch($ctx, _render, ...args);
 }
