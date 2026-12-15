@@ -1,0 +1,5 @@
+version: 3
+
+# Package versions are managed before merge and published by GitHub Actions.
+# Removing this file falls back to inherited Autorelease configuration.
+disabled: true
