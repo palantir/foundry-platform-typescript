@@ -63,7 +63,7 @@ export type FoundryObjectPropertyValueUntyped = any;
 export type FoundryObjectSetRid = LooselyBrandedString<"FoundryObjectSetRid">;
 
 /**
- * A unique identifier of a Foundry object type.
+ * The unique Resource Identifier (RID) of a Foundry object type.
  *
  * Log Safety: SAFE
  */
@@ -347,13 +347,6 @@ export interface ObjectsReferenceObjectSet {
 }
 
 /**
- * The unique Resource Identifier (RID) of a Foundry object type.
- *
- * Log Safety: SAFE
- */
-export type ObjectTypeRid = LooselyBrandedString<"ObjectTypeRid">;
-
-/**
    * Renderable content represented with raster tiles in the Web Mercator (EPSG:3857) projection, laid out with the
 single root tile, (z=0, x=0, y=0), covering the whole world. Construct the url using the url template supplied
 to load the raster tile.
@@ -458,7 +451,7 @@ export interface RendererSetInterfaceTypeInput {
  * Log Safety: SAFE
  */
 export interface RendererSetObjectTypeInput {
-  objectTypeRid: ObjectTypeRid;
+  objectTypeRid: FoundryObjectTypeRid;
 }
 
 /**
@@ -492,7 +485,7 @@ export interface RenderInvocationObjectRequest {
  *
  * Log Safety: UNSAFE
  */
-export interface RenderObjectsResponse {
+export interface RenderInvocationObjectResponse {
   renderables?: Array<Renderable>;
   sourcings?: Array<Sourcing>;
   invocationStates: Record<InvocationId, InvocationState>;

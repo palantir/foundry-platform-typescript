@@ -1,5 +1,17 @@
 # @osdk/foundry.operations
 
+## 2.95.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1965.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/foundry.core@2.95.0
+  - @osdk/foundry.ontologies@2.95.0
+
 ## 2.94.0
 
 ### Minor Changes
