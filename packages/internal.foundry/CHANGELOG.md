@@ -1,5 +1,21 @@
 # @osdk/foundry
 
+## 2.95.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1965.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/internal.foundry.core@2.95.0
+  - @osdk/internal.foundry.datasets@2.95.0
+  - @osdk/internal.foundry.geo@2.95.0
+  - @osdk/internal.foundry.ontologies@2.95.0
+  - @osdk/internal.foundry.mediasets@2.95.0
+  - @osdk/internal.foundry.ontologiesv2@2.95.0
+
 ## 2.94.0
 
 ### Minor Changes

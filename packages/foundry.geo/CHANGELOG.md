@@ -1,5 +1,11 @@
 # @osdk/foundry.geo
 
+## 2.95.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1965.1
+
 ## 2.94.0
 
 ### Minor Changes
