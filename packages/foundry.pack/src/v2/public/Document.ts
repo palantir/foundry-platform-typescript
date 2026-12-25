@@ -256,7 +256,8 @@ const _contents: $FoundryPlatformMethod<
 > = [1, "/v2/pack/documents/{0}/contents", 3];
 
 /**
- * Returns a page of a PACK Document's edit history, newest event first, paging backwards by revision.
+ * Deprecated: use `getDocumentContent` instead, which streams a Document's current content as a binary Yjs
+ * update. Returns a page of a PACK Document's edit history, newest event first, paging backwards by revision.
  *
  * @alpha
  *
@@ -272,6 +273,33 @@ export function contents(
   ]
 ): Promise<_Pack.DocumentContentsPage> {
   return $foundryPlatformFetch($ctx, _contents, ...args);
+}
+
+const _content: $FoundryPlatformMethod<
+  (
+    documentId: _Pack.DocumentRid,
+    $queryParams?: { preview?: _Core.PreviewMode | undefined },
+  ) => Promise<Response>
+> = [0, "/v2/pack/documents/{0}/content", 2, , "application/octet-stream"];
+
+/**
+ * Streams a PACK Document's current content as a merged binary Yjs update, with no metadata and no schema
+ * decoration. Requires view permissions on the document.
+ *
+ * @alpha
+ *
+ * Required Scopes: [api:pack-read]
+ * URL: /v2/pack/documents/{documentId}/content
+ */
+export function content(
+  $ctx: $Client | $ClientContext | $OldClient | $OldClientContext,
+  ...args: [
+    documentId: _Pack.DocumentRid,
+
+    $queryParams?: { preview?: _Core.PreviewMode | undefined },
+  ]
+): Promise<Response> {
+  return $foundryPlatformFetch($ctx, _content, ...args);
 }
 
 const _createChild: $FoundryPlatformMethod<

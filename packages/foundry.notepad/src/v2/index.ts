@@ -26,6 +26,7 @@ export type {
   Document,
   DocumentContent,
   DocumentRid,
+  ElementId,
   ExportJob,
   ExportJobDocumentSource,
   ExportJobFailed,
@@ -56,6 +57,7 @@ export type {
   ListItemContent,
   ListItemInlines,
   ListType,
+  LoadToken,
   NestLevel,
   ObjectCard,
   ObjectPropertyMarkdown,
@@ -129,6 +131,7 @@ export type {
   ObjectNotFound,
   PropertyNotFound,
   SaveDocumentGenerationJobPermissionDenied,
+  SetElementIdNotSupported,
   TemplateNotFound,
 } from "./_errors.js";
 export * as Documents from "./public/Document.js";

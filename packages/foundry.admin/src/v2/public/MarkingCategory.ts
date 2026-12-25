@@ -64,7 +64,7 @@ const _list: $FoundryPlatformMethod<
 > = [0, "/v2/admin/markingCategories", 2];
 
 /**
- * Maximum page size 100.
+ * Default page size 100. Maximum page size 1000.
  *
  * @public
  *
