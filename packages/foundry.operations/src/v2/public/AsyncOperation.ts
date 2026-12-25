@@ -37,6 +37,11 @@ const _get: $FoundryPlatformMethod<
 > = [0, "/v2/operations/{0}", 2];
 
 /**
+ * :::callout{theme=warning title=Warning}
+ * This endpoint is deprecated. For new submissions, use
+ * [Apply Action](https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/actions/apply-action/) to get the result synchronously.
+ * :::
+ *
  * Get an asynchronous operation by its ID.
  *
  * @alpha

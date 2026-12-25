@@ -146,6 +146,8 @@ export interface CreateDocumentRequest {
 export interface CreateDocumentTypeRequest {
   parentFolderRid: _Filesystem.FolderRid;
   schema: DocumentTypeSchema;
+  version?: SchemaVersion;
+  schemaMinorVersion?: SchemaMinorVersion;
   name: DocumentTypeName;
   fileSystemType?: FileSystemType;
 }
@@ -278,6 +280,7 @@ export interface Document {
   operations: Array<DocumentOperation>;
   operationalVersion?: SchemaVersion;
   lastViewed?: string;
+  indexedFields: Record<IndexedFieldKey, IndexedFieldValue>;
 }
 
 /**
@@ -678,6 +681,7 @@ export type DocumentRid = LooselyBrandedString<"DocumentRid">;
  */
 export interface DocumentSearchQuery {
   documentName?: string;
+  where?: IndexedFieldFilter;
 }
 
 /**
@@ -933,15 +937,17 @@ export interface FieldDef {
   name: string;
   description?: string;
   isOptional?: boolean;
+  indexed?: boolean;
   metadata: SchemaMetadata;
   fieldType: FieldTypeUnion;
 }
 
 /**
- * A key identifying a field within a model.
- *
- * Log Safety: UNSAFE
- */
+   * A key identifying a field within a model. Keys starting with __ are reserved; adding a field whose key
+starts with __ fails schema validation with RESERVED_FIELD_NAME.
+   *
+   * Log Safety: UNSAFE
+   */
 export type FieldKey = LooselyBrandedString<"FieldKey">;
 
 /**
@@ -966,6 +972,19 @@ export interface FieldTypeMap {
 }
 
 /**
+   * An ordered collection of unique values, such as record IDs. Unlike an array, concurrent inserts, removals, and
+moves merge without losing edits. The value type must be string; other value types fail schema validation
+with UNSUPPORTED_FIELD_TYPE. Document contents return an ordered set as an ARRAY container with its
+values in order.
+   *
+   * Log Safety: UNSAFE
+   */
+export interface FieldTypeOrderedSet {
+  allowNullValue: boolean;
+  value: FieldValueType;
+}
+
+/**
  * A set type with null value handling.
  *
  * Log Safety: UNSAFE
@@ -983,6 +1002,7 @@ export interface FieldTypeSet {
 export type FieldTypeUnion =
   | ({ type: "set" } & FieldTypeSet)
   | ({ type: "array" } & FieldTypeArray)
+  | ({ type: "orderedSet" } & FieldTypeOrderedSet)
   | ({ type: "map" } & FieldTypeMap)
   | ({ type: "value" } & FieldValueType);
 
@@ -1229,6 +1249,91 @@ export interface GetOperationalVersionResponse {
  * Log Safety: SAFE
  */
 export type GroupId = string;
+
+/**
+ * Matches documents that satisfy every nested filter.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface IndexedFieldAndFilter {
+  filters: Array<IndexedFieldFilter>;
+}
+
+/**
+ * Matches documents where the indexed field equals the value.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface IndexedFieldEqFilter {
+  field: IndexedFieldKey;
+  value: IndexedFieldValue;
+}
+
+/**
+ * Matches documents that have any value for the indexed field.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface IndexedFieldExistsFilter {
+  field: IndexedFieldKey;
+}
+
+/**
+   * A filter over a document's indexed field values. Combine the leaf filters (eq, in, exists) with and, or, and
+not to build up a query. Values are strings. A filter can have at most 300 terms, nest at most 20 levels deep,
+and its and, or, and in lists must not be empty.
+   *
+   * Log Safety: UNSAFE
+   */
+export type IndexedFieldFilter =
+  | ({ type: "not" } & IndexedFieldNotFilter)
+  | ({ type: "or" } & IndexedFieldOrFilter)
+  | ({ type: "in" } & IndexedFieldInFilter)
+  | ({ type: "and" } & IndexedFieldAndFilter)
+  | ({ type: "exists" } & IndexedFieldExistsFilter)
+  | ({ type: "eq" } & IndexedFieldEqFilter);
+
+/**
+ * Matches documents where the indexed field equals one of the values.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface IndexedFieldInFilter {
+  field: IndexedFieldKey;
+  values: Array<IndexedFieldValue>;
+}
+
+/**
+ * A key identifying an indexed field. Unique across the schema's models.
+ *
+ * Log Safety: UNSAFE
+ */
+export type IndexedFieldKey = LooselyBrandedString<"IndexedFieldKey">;
+
+/**
+ * Matches documents that do not satisfy the nested filter.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface IndexedFieldNotFilter {
+  filter: IndexedFieldFilter;
+}
+
+/**
+ * Matches documents that satisfy at least one nested filter.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface IndexedFieldOrFilter {
+  filters: Array<IndexedFieldFilter>;
+}
+
+/**
+ * The value of an indexed field.
+ *
+ * Log Safety: UNSAFE
+ */
+export type IndexedFieldValue = LooselyBrandedString<"IndexedFieldValue">;
 
 /**
  * Log Safety: UNSAFE
@@ -1491,10 +1596,20 @@ export interface SchemaViolation {
 }
 
 /**
- * The type of schema validation violation.
- *
- * Log Safety: SAFE
- */
+   * The type of schema validation violation.
+INDEXED_FIELD_LIMIT_EXCEEDED: The schema marks more than 98 fields as indexed.
+INDEXED_FIELD_TYPE_INVALID: An indexed field is not a string field or a document, object, user, or resource
+identifier reference field.
+INDEXED_FIELD_KEY_RESERVED: An indexed field uses a reserved key.
+INDEXED_FIELD_KEY_DUPLICATE: More than one indexed field across the schema's models uses the same key.
+INDEXED_FIELD_MODEL_NOT_PRIMARY: An indexed field is on a model that is not a primary model; only fields on
+primary models can be indexed.
+UNSUPPORTED_FIELD_TYPE: A new field uses an unsupported type, such as an ordered set whose value type is not
+string.
+RESERVED_FIELD_NAME: A new field's key starts with the reserved prefix __.
+   *
+   * Log Safety: SAFE
+   */
 export type SchemaViolationType =
   | "FIELD_ADDED_WITH_INCORRECT_VERSION"
   | "FIELD_REMOVED"
@@ -1504,7 +1619,14 @@ export type SchemaViolationType =
   | "INCORRECT_VERSION"
   | "ADDED_WITH_DEPRECATION"
   | "UNDEPRECATION_NOT_ALLOWED"
-  | "FIELD_MODIFIED";
+  | "FIELD_MODIFIED"
+  | "INDEXED_FIELD_LIMIT_EXCEEDED"
+  | "INDEXED_FIELD_TYPE_INVALID"
+  | "INDEXED_FIELD_KEY_RESERVED"
+  | "INDEXED_FIELD_KEY_DUPLICATE"
+  | "INDEXED_FIELD_MODEL_NOT_PRIMARY"
+  | "UNSUPPORTED_FIELD_TYPE"
+  | "RESERVED_FIELD_NAME";
 
 /**
  * Log Safety: UNSAFE

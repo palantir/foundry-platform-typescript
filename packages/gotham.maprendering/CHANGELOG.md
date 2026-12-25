@@ -1,5 +1,17 @@
 # @osdk/gotham.maprendering
 
+## 0.67.0
+
+### Minor Changes
+
+- Regenerate SDKs with API version 1.1983.0
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/gotham.core@0.67.0
+  - @osdk/gotham.geojson@0.67.0
+
 ## 0.66.0
 
 ### Minor Changes

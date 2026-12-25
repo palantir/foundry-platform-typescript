@@ -289,6 +289,24 @@ export interface AggregationMetricNotSupported {
 }
 
 /**
+   * Metric orderings in a specific nested aggregation reference metrics that are not defined in the metrics of the
+same sub-aggregation.
+   *
+   * Log Safety: UNSAFE
+   */
+export interface AggregationMetricsNotFound {
+  errorCode: "INVALID_ARGUMENT";
+  errorName: "AggregationMetricsNotFound";
+  errorDescription:
+    "Metric orderings in a specific nested aggregation reference metrics that are not defined in the metrics of the same sub-aggregation.";
+  errorInstanceId: string;
+  parameters: {
+    subAggregationPath: unknown;
+    metricNames: unknown;
+  };
+}
+
+/**
    * A nested object set within the aggregation exceeded the allowed limit.
 This can be fixed by aggregating over fewer objects, such as by applying a filter.
    *
@@ -2677,6 +2695,21 @@ export interface SimilarityThresholdOutOfRange {
 }
 
 /**
+   * The requested time series was not found, or the client token does not have access to it.
+Check that the time series exists and that the client token has access to it.
+   *
+   * Log Safety: SAFE
+   */
+export interface TimeSeriesNotFound {
+  errorCode: "NOT_FOUND";
+  errorName: "TimeSeriesNotFound";
+  errorDescription:
+    "The requested time series was not found, or the client token does not have access to it. Check that the time series exists and that the client token has access to it.";
+  errorInstanceId: string;
+  parameters: {};
+}
+
+/**
  * The value of numNeighbors must be in the range 1 <= numNeighbors <= 500.
  *
  * Log Safety: SAFE
@@ -2777,6 +2810,23 @@ export interface UnknownParameter {
   parameters: {
     unknownParameters: unknown;
     expectedParameters: unknown;
+  };
+}
+
+/**
+   * The action type declares a return type, or a nested type, that is not supported by the API. The action has not
+been executed. Update the action type to use a supported return type before retrying.
+   *
+   * Log Safety: UNSAFE
+   */
+export interface UnsupportedActionReturnType {
+  errorCode: "INVALID_ARGUMENT";
+  errorName: "UnsupportedActionReturnType";
+  errorDescription:
+    "The action type declares a return type, or a nested type, that is not supported by the API. The action has not been executed. Update the action type to use a supported return type before retrying.";
+  errorInstanceId: string;
+  parameters: {
+    returnType: unknown;
   };
 }
 

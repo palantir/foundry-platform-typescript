@@ -49,16 +49,18 @@ export function create(
 }
 
 const _list: $FoundryPlatformMethod<
-  ($queryParams?: {
+  ($queryParams: {
     includeDeleted?: boolean | undefined;
     markingType?: _Admin.MarkingType | undefined;
+    categoryIds: Array<_Admin.MarkingCategoryId>;
+    roles: Array<_Admin.MarkingRoleFilter>;
     pageSize?: _Core.PageSize | undefined;
     pageToken?: _Core.PageToken | undefined;
   }) => Promise<_Admin.ListMarkingsResponse>
 > = [0, "/v2/admin/markings", 2];
 
 /**
- * Maximum page size 100.
+ * Default page size 100. Maximum page size 1000.
  *
  * @public
  *
@@ -68,9 +70,11 @@ const _list: $FoundryPlatformMethod<
 export function list(
   $ctx: $Client | $ClientContext | $OldClient | $OldClientContext,
   ...args: [
-    $queryParams?: {
+    $queryParams: {
       includeDeleted?: boolean | undefined;
       markingType?: _Admin.MarkingType | undefined;
+      categoryIds: Array<_Admin.MarkingCategoryId>;
+      roles: Array<_Admin.MarkingRoleFilter>;
       pageSize?: _Core.PageSize | undefined;
       pageToken?: _Core.PageToken | undefined;
     },

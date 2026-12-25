@@ -1,6 +1,6 @@
 {
   "name": "@osdk/gotham.core",
-  "version": "0.66.0",
+  "version": "0.67.0",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -57,7 +57,7 @@
   "sls": {
     "dependencies": {
       "com.palantir.foundry.api:api-gateway": {
-        "minVersion": "1.1961.1",
+        "minVersion": "1.1983.0",
         "maxVersion": "1.x.x",
         "optional": false
       }

@@ -356,6 +356,70 @@ export function aggregate(
   return $foundryPlatformFetch($ctx, _aggregate, ...args);
 }
 
+const _aggregateNested: $FoundryPlatformMethod<
+  (
+    ontology: _Ontologies.OntologyIdentifier,
+    $body: _Ontologies.AggregateObjectSetNestedRequest,
+    $queryParams?: {
+      sdkPackageRid?: _Ontologies.SdkPackageRid | undefined;
+      sdkVersion?: _Ontologies.SdkVersion | undefined;
+      branch?: _Core.FoundryBranch | undefined;
+      transactionId?: _Ontologies.OntologyTransactionId | undefined;
+      scenarioRid?: _Ontologies.OntologyScenarioRid | undefined;
+      preview?: _Core.PreviewMode | undefined;
+    },
+    $headerParams?: {
+      traceParent?: _Core.TraceParent | undefined;
+      traceState?: _Core.TraceState | undefined;
+    },
+  ) => Promise<_Ontologies.AggregateObjectSetNestedResponse>
+> = [1, "/v2/ontologies/{0}/objectSets/aggregateNested", 7];
+
+/**
+ * Aggregates the ontology objects present in the `ObjectSet` from the provided object set definition, using a
+ * tree of named metrics and sub-aggregations.
+ *
+ * Metrics at the root of the aggregation are computed over the entire object set. Each sub-aggregation divides
+ * the objects of its parent bucket into buckets, and computes its own metrics and nested sub-aggregations for
+ * each bucket. Sibling sub-aggregations are computed independently over the same parent bucket. Each
+ * sub-aggregation can order its buckets by key or by one of its own metrics. The response mirrors the structure
+ * of the request.
+ *
+ * If a sub-aggregation's `bucketBy` sets `includeNullValues`, objects with a null key are returned in the
+ * sub-aggregation's `nullValueBucket` rather than in `buckets`.
+ *
+ * By default, the request fails if any sub-aggregation cannot be computed accurately. If `accuracy` is
+ * `ALLOW_APPROXIMATE`, results may be approximate. Accuracy is reported per sub-aggregation:
+ * each sub-aggregation result reports its own `accuracy` and `excludedItems`, so callers can tell which
+ * sub-aggregations are approximate.
+ *
+ * @alpha
+ *
+ * Required Scopes: [api:ontologies-read]
+ * URL: /v2/ontologies/{ontology}/objectSets/aggregateNested
+ */
+export function aggregateNested(
+  $ctx: $Client | $ClientContext | $OldClient | $OldClientContext,
+  ...args: [
+    ontology: _Ontologies.OntologyIdentifier,
+    $body: _Ontologies.AggregateObjectSetNestedRequest,
+    $queryParams?: {
+      sdkPackageRid?: _Ontologies.SdkPackageRid | undefined;
+      sdkVersion?: _Ontologies.SdkVersion | undefined;
+      branch?: _Core.FoundryBranch | undefined;
+      transactionId?: _Ontologies.OntologyTransactionId | undefined;
+      scenarioRid?: _Ontologies.OntologyScenarioRid | undefined;
+      preview?: _Core.PreviewMode | undefined;
+    },
+    $headerParams?: {
+      traceParent?: _Core.TraceParent | undefined;
+      traceState?: _Core.TraceState | undefined;
+    },
+  ]
+): Promise<_Ontologies.AggregateObjectSetNestedResponse> {
+  return $foundryPlatformFetch($ctx, _aggregateNested, ...args);
+}
+
 const _loadLinks: $FoundryPlatformMethod<
   (
     ontology: _Ontologies.OntologyIdentifier,

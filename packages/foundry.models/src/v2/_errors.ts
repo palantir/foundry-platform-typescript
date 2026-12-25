@@ -373,6 +373,22 @@ export interface InferenceTimeout {
 }
 
 /**
+ * The adapter runtime configuration overrides are invalid. See the reason for details.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface InvalidAdapterRuntimeConfiguration {
+  errorCode: "INVALID_ARGUMENT";
+  errorName: "InvalidAdapterRuntimeConfiguration";
+  errorDescription:
+    "The adapter runtime configuration overrides are invalid. See the reason for details.";
+  errorInstanceId: string;
+  parameters: {
+    reason: unknown;
+  };
+}
+
+/**
    * The search filter is invalid. This can occur when using an unsupported operator and value type
 combination in a parameter filter, filtering by an unsupported status, or providing a malformed filter.
    *
