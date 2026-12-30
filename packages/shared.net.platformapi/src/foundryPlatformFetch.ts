@@ -137,23 +137,20 @@ async function apiFetch(
     ? data
     : JSON.stringify(data);
 
-  // Because this uses the client's fetch, there is a 99.99% chance that it is already going
-  // to handle the error case and throw a PalantirApiError since its wrapped in a
-  // createFetchOrThrow.
   const response = await clientCtx.fetch(url.toString(), {
     body,
     method: method,
     headers: headersInit,
   });
 
-  // However, if we ended up using a "regular" fetch, the
-  // error status codes are not thrown by fetch automatically,
-  // we have to look at the ok property and behave accordingly
+  // Plain fetch resolves on HTTP errors, unlike createFetchOrThrow.
   if (!response.ok) {
+    let error: PalantirApiError;
     try {
       const convertedError = await response.json();
-      return new PalantirApiError(
-        convertedError.message,
+      error = new PalantirApiError(
+        convertedError.message ?? convertedError.errorDescription
+          ?? convertedError.errorName ?? response.statusText,
         convertedError.errorName,
         convertedError.errorCode,
         convertedError.errorDescription,
@@ -162,14 +159,15 @@ async function apiFetch(
         convertedError.parameters,
       );
     } catch (e) {
-      if (e instanceof Error) {
-        return new UnknownError(e.message, "UNKNOWN");
-      }
-      return new UnknownError(
-        "Unable to parse error response",
+      const cause = e instanceof Error ? e : undefined;
+      error = new UnknownError(
+        cause?.message ?? "Unable to parse error response",
         "UNKNOWN",
+        cause,
+        response.status,
       );
     }
+    throw error;
   }
 
   // Do not return anything if its a 204. Do not parse either!

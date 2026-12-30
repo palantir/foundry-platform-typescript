@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import { PalantirApiError, UnknownError } from "@osdk/shared.net.errors";
 import { describe, expect, it, vi } from "vitest";
 import {
   foundryPlatformFetch,
@@ -118,6 +119,52 @@ describe("request content types", () => {
       expect(request.body).toBe(JSON.stringify(data));
     },
   );
+});
+
+describe("HTTP errors with a plain fetch", () => {
+  function getDataset(response: Response) {
+    const method: FoundryPlatformMethod<(rid: string) => Promise<unknown>> = [
+      0,
+      "/v2/datasets/{0}",
+    ];
+    return foundryPlatformFetch(
+      {
+        baseUrl: "https://example.domain.com",
+        fetch: async () => response,
+        tokenProvider: async () => "token",
+      },
+      method,
+      "missing",
+    );
+  }
+
+  it("rejects with the platform error and its HTTP status", async () => {
+    const error = {
+      errorCode: "NOT_FOUND",
+      errorName: "DatasetNotFound",
+      errorDescription: "The requested dataset could not be found.",
+      errorInstanceId: "abc",
+      parameters: { datasetRid: "missing" },
+    };
+    const request = getDataset(Response.json(error, { status: 404 }));
+
+    await expect(request).rejects.toBeInstanceOf(PalantirApiError);
+    await expect(request).rejects.toMatchObject({
+      ...error,
+      message: error.errorDescription,
+      statusCode: 404,
+    });
+  });
+
+  it("rejects with UnknownError for a non-JSON error response", async () => {
+    const request = getDataset(new Response("Bad Gateway", { status: 502 }));
+
+    await expect(request).rejects.toBeInstanceOf(UnknownError);
+    await expect(request).rejects.toMatchObject({
+      statusCode: 502,
+      originalError: expect.any(SyntaxError),
+    });
+  });
 });
 
 describe("test url parsers", () => {
