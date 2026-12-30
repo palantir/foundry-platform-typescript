@@ -121,8 +121,8 @@ describe("request content types", () => {
   );
 });
 
-describe("HTTP errors with a plain fetch", () => {
-  function getDataset(response: Response) {
+describe("HTTP response handling", () => {
+  function getDataset(fetch: typeof globalThis.fetch) {
     const method: FoundryPlatformMethod<(rid: string) => Promise<unknown>> = [
       0,
       "/v2/datasets/{0}",
@@ -130,7 +130,7 @@ describe("HTTP errors with a plain fetch", () => {
     return foundryPlatformFetch(
       {
         baseUrl: "https://example.domain.com",
-        fetch: async () => response,
+        fetch,
         tokenProvider: async () => "token",
       },
       method,
@@ -146,7 +146,9 @@ describe("HTTP errors with a plain fetch", () => {
       errorInstanceId: "abc",
       parameters: { datasetRid: "missing" },
     };
-    const request = getDataset(Response.json(error, { status: 404 }));
+    const request = getDataset(async () =>
+      Response.json(error, { status: 404 })
+    );
 
     await expect(request).rejects.toBeInstanceOf(PalantirApiError);
     await expect(request).rejects.toMatchObject({
@@ -156,14 +158,55 @@ describe("HTTP errors with a plain fetch", () => {
     });
   });
 
-  it("rejects with UnknownError for a non-JSON error response", async () => {
-    const request = getDataset(new Response("Bad Gateway", { status: 502 }));
+  it.each([
+    [{ message: "Try later", errorDescription: "Busy" }, "Try later"],
+    [{ errorName: "RateLimitExceeded" }, "RateLimitExceeded"],
+    [{}, "Too Many Requests"],
+  ])("selects the error message for %j", async (body, message) => {
+    const request = getDataset(async () =>
+      Response.json(body, { status: 429, statusText: "Too Many Requests" })
+    );
 
-    await expect(request).rejects.toBeInstanceOf(UnknownError);
-    await expect(request).rejects.toMatchObject({
-      statusCode: 502,
-      originalError: expect.any(SyntaxError),
+    await expect(request).rejects.toMatchObject({ message, statusCode: 429 });
+  });
+
+  it.each([
+    [500, "{\"errorCode\":"],
+    [502, "<html>Bad Gateway</html>"],
+    [503, null],
+  ])(
+    "preserves the HTTP %i status when JSON parsing fails",
+    async (status, body) => {
+      const request = getDataset(async () => new Response(body, { status }));
+
+      await expect(request).rejects.toBeInstanceOf(UnknownError);
+      await expect(request).rejects.toMatchObject({
+        statusCode: status,
+        originalError: expect.any(SyntaxError),
+      });
+    },
+  );
+
+  it.each([
+    new PalantirApiError("Permission denied", "PermissionDenied"),
+    new TypeError("Failed to fetch"),
+  ])("propagates the original fetch rejection for $message", async error => {
+    const request = getDataset(async () => {
+      throw error;
     });
+
+    await expect(request).rejects.toBe(error);
+  });
+
+  it("returns the parsed JSON for a successful request", async () => {
+    const dataset = { rid: "sample", name: "Weather" };
+    await expect(getDataset(async () => Response.json(dataset))).resolves
+      .toEqual(dataset);
+  });
+
+  it("skips JSON parsing for a 204 response", async () => {
+    const request = getDataset(async () => new Response(null, { status: 204 }));
+    await expect(request).resolves.toBeUndefined();
   });
 });
 
