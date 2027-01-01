@@ -451,6 +451,9 @@ export const PLATFORM_API_DOCS_SPEC = {
     "v2.aggregateObjectSetV2": {
       "variables": {},
     },
+    "v2.aggregateObjectSetNestedV2": {
+      "variables": {},
+    },
     "v2.loadObjectSetLinksV2": {
       "variables": {},
     },
@@ -1382,6 +1385,9 @@ export const PLATFORM_API_DOCS_SPEC = {
       "variables": {},
     },
     "v2.getDocumentContents": {
+      "variables": {},
+    },
+    "v2.getDocumentContent": {
       "variables": {},
     },
     "v2.createDocumentAsChild": {

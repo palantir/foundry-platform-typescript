@@ -57,7 +57,10 @@ export function create(
 const _get: $FoundryPlatformMethod<
   (
     documentRid: _Notepad.DocumentRid,
-    $queryParams?: { preview?: _Core.PreviewMode | undefined },
+    $queryParams?: {
+      includeLoadToken?: boolean | undefined;
+      preview?: _Core.PreviewMode | undefined;
+    },
   ) => Promise<_Notepad.GetDocumentResponse>
 > = [0, "/v2/notepad/documents/{0}/get", 2];
 
@@ -82,7 +85,10 @@ export function get(
   ...args: [
     documentRid: _Notepad.DocumentRid,
 
-    $queryParams?: { preview?: _Core.PreviewMode | undefined },
+    $queryParams?: {
+      includeLoadToken?: boolean | undefined;
+      preview?: _Core.PreviewMode | undefined;
+    },
   ]
 ): Promise<_Notepad.GetDocumentResponse> {
   return $foundryPlatformFetch($ctx, _get, ...args);

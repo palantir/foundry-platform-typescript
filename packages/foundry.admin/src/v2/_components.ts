@@ -728,6 +728,16 @@ export interface MarkingRoleAssignment {
 }
 
 /**
+   * A role to filter Markings by.
+
+DECLASSIFY: The token can remove the Marking from resources in the platform and stop the propagation of the Marking during a transform.
+USE: The token can apply the Marking to resources in the platform.
+   *
+   * Log Safety: SAFE
+   */
+export type MarkingRoleFilter = "DECLASSIFY" | "USE";
+
+/**
  * Log Safety: SAFE
  */
 export interface MarkingRoleUpdate {

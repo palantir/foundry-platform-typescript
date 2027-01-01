@@ -117,6 +117,11 @@ const _applyAsync: $FoundryPlatformMethod<
 > = [1, "/v1/ontologies/{0}/actions/{1}/applyAsync", 3];
 
 /**
+ * :::callout{theme=warning title=Warning}
+ * This endpoint is deprecated. Use [Apply Action](https://www.palantir.com/docs/foundry/api/ontology-resources/actions/apply-action/)
+ * for synchronous execution.
+ * :::
+ *
  * Applies an action asynchronously using the given parameters.
  *
  * Changes to objects or links stored in Object Storage V1 are eventually consistent and may take some time to be visible.
@@ -156,6 +161,13 @@ const _getOperationStatus: $FoundryPlatformMethod<
 > = [0, "/v1/ontologies/{0}/actions/{1}/applyAsync/{2}", 2];
 
 /**
+ * :::callout{theme=warning title=Warning}
+ * This endpoint is deprecated. For new submissions, use
+ * [Apply Action](https://www.palantir.com/docs/foundry/api/ontology-resources/actions/apply-action/) to get the result synchronously.
+ * :::
+ *
+ * Gets the status of an action submitted asynchronously.
+ *
  * @alpha
  *
  * Required Scopes: [api:ontologies-read, api:ontologies-write]

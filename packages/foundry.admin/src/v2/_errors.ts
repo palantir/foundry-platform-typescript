@@ -1337,6 +1337,21 @@ export interface UnknownClassificationBannerDisplayType {
 }
 
 /**
+ * The provided marking role filter is not recognized.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface UnknownMarkingRoleFilter {
+  errorCode: "INVALID_ARGUMENT";
+  errorName: "UnknownMarkingRoleFilter";
+  errorDescription: "The provided marking role filter is not recognized.";
+  errorInstanceId: string;
+  parameters: {
+    markingRoleFilter: unknown;
+  };
+}
+
+/**
  * The provided marking type is not recognized.
  *
  * Log Safety: UNSAFE

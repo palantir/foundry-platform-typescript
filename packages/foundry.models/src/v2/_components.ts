@@ -227,6 +227,14 @@ export type CreateLiveDeploymentTarget = {
 /**
  * Log Safety: UNSAFE
  */
+export interface CreateModelApi {
+  outputs: Array<ModelApiOutput>;
+  inputs: Array<ModelApiInput>;
+}
+
+/**
+ * Log Safety: UNSAFE
+ */
 export interface CreateModelFunctionRequest {
   apiName: ModelFunctionApiName;
   ontologyBinding?: _Ontologies.OntologyRid;
@@ -268,7 +276,7 @@ export interface CreateModelVersionRequest {
   modelFiles: ModelFiles;
   backingRepositories: Array<string>;
   condaRequirements: Array<string>;
-  modelApi: ModelApi;
+  modelApi: CreateModelApi;
 }
 
 /**
@@ -794,6 +802,7 @@ export interface LiveDeploymentRuntimeConfiguration {
   scalingConfiguration?: LiveDeploymentScalingConfiguration;
   sources: Array<_Connectivity.ConnectionRid>;
   environmentVariables: Record<string, string>;
+  adapterRuntimeConfigurationOverrides?: any;
 }
 
 /**
@@ -905,6 +914,7 @@ export interface Model {
 export interface ModelApi {
   inputs: Array<ModelApiInput>;
   outputs: Array<ModelApiOutput>;
+  adapterRuntimeConfigurationSchema?: any;
 }
 
 /**

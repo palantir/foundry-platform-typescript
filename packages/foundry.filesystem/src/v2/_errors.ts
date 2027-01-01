@@ -1055,6 +1055,22 @@ export interface ResourceNotTrashed {
 }
 
 /**
+ * The user is not authorized to assign the Resource Queue to this Space.
+ *
+ * Log Safety: SAFE
+ */
+export interface ResourceQueueAssignmentPermissionDenied {
+  errorCode: "PERMISSION_DENIED";
+  errorName: "ResourceQueueAssignmentPermissionDenied";
+  errorDescription:
+    "The user is not authorized to assign the Resource Queue to this Space.";
+  errorInstanceId: string;
+  parameters: {
+    resourceQueueRid: unknown;
+  };
+}
+
+/**
  * Could not restore the Resource.
  *
  * Log Safety: UNSAFE

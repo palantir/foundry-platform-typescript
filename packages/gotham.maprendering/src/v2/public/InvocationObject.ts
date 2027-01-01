@@ -31,7 +31,7 @@ import type * as _MapRendering from "../_components.js";
 const _render: $PlatformMethod<
   (
     $body: _MapRendering.RenderInvocationObjectRequest,
-  ) => Promise<_MapRendering.RenderObjectsResponse>
+  ) => Promise<_MapRendering.RenderInvocationObjectResponse>
 > = [2, "/v2/mapRendering/invocationObject/render", 1];
 
 /**
@@ -43,6 +43,6 @@ const _render: $PlatformMethod<
 export function render(
   $ctx: $Client | $ClientContext | $OldClient | $OldClientContext,
   ...args: [$body: _MapRendering.RenderInvocationObjectRequest]
-): Promise<_MapRendering.RenderObjectsResponse> {
+): Promise<_MapRendering.RenderInvocationObjectResponse> {
   return $platformFetch($ctx, _render, ...args);
 }

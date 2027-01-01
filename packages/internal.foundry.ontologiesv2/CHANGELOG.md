@@ -1,5 +1,13 @@
 # @osdk/internal.foundry.ontologiesv2
 
+## 2.95.0
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/internal.foundry.core@2.95.0
+  - @osdk/internal.foundry.ontologies@2.95.0
+
 ## 2.94.0
 
 ### Patch Changes
