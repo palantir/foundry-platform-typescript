@@ -1,5 +1,12 @@
 # @osdk/platform-sdk-generator
 
+## 0.94.0
+
+### Patch Changes
+
+- Updated dependencies
+  - @osdk/docs-spec-platform@0.72.0
+
 ## 0.93.0
 
 ### Patch Changes

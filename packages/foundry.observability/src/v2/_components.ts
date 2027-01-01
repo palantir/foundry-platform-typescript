@@ -72,6 +72,7 @@ export interface Execution {
   startTime: string;
   duration: _Core.Duration;
   callerRid?: string;
+  userId?: _Core.UserId;
   branch?: ExecutionBranch;
 }
 

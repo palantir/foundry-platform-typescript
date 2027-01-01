@@ -100,6 +100,22 @@ export interface FileSizeLimitExceeded {
 }
 
 /**
+ * The headers configuration in the uploaded website .zip archive is invalid.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface InvalidHeadersConfiguration {
+  errorCode: "INVALID_ARGUMENT";
+  errorName: "InvalidHeadersConfiguration";
+  errorDescription:
+    "The headers configuration in the uploaded website .zip archive is invalid.";
+  errorInstanceId: string;
+  parameters: {
+    reason: unknown;
+  };
+}
+
+/**
  * The given website version is invalid. Versions must follow semantic versioning with major, minor, and patch versions separate by periods, e.g. 0.1.0 or 1.2.3.
  *
  * Log Safety: UNSAFE

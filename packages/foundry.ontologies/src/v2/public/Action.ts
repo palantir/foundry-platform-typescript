@@ -113,6 +113,11 @@ const _applyAsync: $FoundryPlatformMethod<
 > = [1, "/v2/ontologies/{0}/actions/{1}/applyAsync", 7];
 
 /**
+ * :::callout{theme=warning title=Warning}
+ * This endpoint is deprecated. Use [Apply Action](https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/actions/apply-action/)
+ * for synchronous execution.
+ * :::
+ *
  * Applies an action using the given parameters.
  *
  * Changes to objects or links stored in Object Storage V1 are eventually consistent and may take some time to be visible.

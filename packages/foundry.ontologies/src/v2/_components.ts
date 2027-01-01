@@ -454,6 +454,24 @@ export interface Affix {
 /**
  * Log Safety: UNSAFE
  */
+export interface AggregateObjectSetNestedRequest {
+  objectSet: ObjectSet;
+  aggregation: NestedAggregation;
+  accuracy?: AggregationAccuracyRequest;
+  includeComputeUsage?: _Core.IncludeComputeUsage;
+}
+
+/**
+ * Log Safety: UNSAFE
+ */
+export interface AggregateObjectSetNestedResponse {
+  data: NestedAggregationResult;
+  computeUsage?: _Core.ComputeSeconds;
+}
+
+/**
+ * Log Safety: UNSAFE
+ */
 export interface AggregateObjectSetRequestV2 {
   aggregation: Array<AggregationV2>;
   objectSet: ObjectSet;
@@ -546,16 +564,40 @@ export type AggregationAccuracy = "ACCURATE" | "APPROXIMATE";
    * Specifies the accuracy requirement for aggregation results.
 
 REQUIRE_ACCURATE: Only return results if they are guaranteed to be accurate. If accuracy cannot be
-guaranteed (e.g., due to a low maxGroupCount relative to distinct values), the request will fail
-with an AggregationAccuracyNotSupported error.
-ALLOW_APPROXIMATE: Allow approximate results when exact computation is not feasible. This is the
-default behavior if not specified.
+guaranteed (e.g., due to a low maxGroupCount or maxBucketCount relative to distinct values), the
+request will fail with an AggregationAccuracyNotSupported error. This is the default behavior if not
+specified.
+ALLOW_APPROXIMATE: Allow approximate results when exact computation is not feasible.
    *
    * Log Safety: SAFE
    */
 export type AggregationAccuracyRequest =
   | "REQUIRE_ACCURATE"
   | "ALLOW_APPROXIMATE";
+
+/**
+ * A bucket of objects that share the same key.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface AggregationBucket {
+  key: AggregationBucketKey;
+  metrics: Record<AggregationMetricName, AggregationMetricValue>;
+  subAggregations: Record<SubAggregationName, SubAggregationResult>;
+}
+
+/**
+   * The key of a bucket, encoded as follows:
+| Bucketing    | JSON encoding                                                                 | Example                                   |
+|--------------|-------------------------------------------------------------------------------|-------------------------------------------|
+| exact      | The property value, or the defaultValue for the default bucket              | "Acme"                                  |
+| ranges     | An object with the range's startValue and endValue, omitted if unbounded  | {"startValue": 0, "endValue": 100}      |
+| fixedWidth | A number, the start of the bucket                                             | 100.0                                   |
+| duration   | An ISO 8601 date or timestamp string, the start of the bucket in UTC          | "2021-05-01"                            |
+   *
+   * Log Safety: UNSAFE
+   */
+export type AggregationBucketKey = any;
 
 /**
    * Divides objects into groups according to an interval. Note that this grouping applies only on date types.
@@ -605,6 +647,23 @@ export interface AggregationExactGroupingV2 {
   defaultValue?: string;
   includeNullValues?: boolean;
 }
+
+/**
+ * Specifies which objects to include in a sub-aggregation or metric.
+ *
+ * Log Safety: UNSAFE
+ */
+export type AggregationFilter =
+  | ({ type: "not" } & NotAggregationFilter)
+  | ({ type: "or" } & OrAggregationFilter)
+  | ({ type: "in" } & InAggregationFilter)
+  | ({ type: "and" } & AndAggregationFilter)
+  | ({ type: "isNull" } & IsNullAggregationFilter)
+  | ({ type: "lt" } & LtAggregationFilter)
+  | ({ type: "gte" } & GteAggregationFilter)
+  | ({ type: "lte" } & LteAggregationFilter)
+  | ({ type: "eq" } & EqualsAggregationFilter)
+  | ({ type: "gt" } & GtAggregationFilter);
 
 /**
  * Divides objects into groups with the specified width.
@@ -673,6 +732,30 @@ export type AggregationGroupValue = any;
 export type AggregationGroupValueV2 = any;
 
 /**
+ * Orders buckets by their key.
+ *
+ * Log Safety: SAFE
+ */
+export interface AggregationKeyOrdering {
+  direction: OrderByDirection;
+}
+
+/**
+ * Specifies a metric to compute over the objects in a bucket.
+ *
+ * Log Safety: UNSAFE
+ */
+export type AggregationMetric =
+  | ({ type: "approximateDistinct" } & ApproximateDistinctMetric)
+  | ({ type: "avg" } & AvgMetric)
+  | ({ type: "min" } & MinMetric)
+  | ({ type: "max" } & MaxMetric)
+  | ({ type: "approximatePercentile" } & ApproximatePercentileMetric)
+  | ({ type: "count" } & CountMetric)
+  | ({ type: "sum" } & SumMetric)
+  | ({ type: "exactDistinct" } & ExactDistinctMetric);
+
+/**
  * A user-specified alias for an aggregation metric name.
  *
  * Log Safety: UNSAFE
@@ -680,6 +763,16 @@ export type AggregationGroupValueV2 = any;
 export type AggregationMetricName = LooselyBrandedString<
   "AggregationMetricName"
 >;
+
+/**
+ * Orders buckets by the value of a metric defined on the same sub-aggregation.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface AggregationMetricOrdering {
+  metric: AggregationMetricName;
+  direction: OrderByDirection;
+}
 
 /**
  * Log Safety: UNSAFE
@@ -698,12 +791,17 @@ export interface AggregationMetricResultV2 {
 }
 
 /**
-   * Divides objects into groups based on their object type. This grouping is only useful when aggregating across
-multiple object types, such as when aggregating over an interface type.
+   * The value of a metric, encoded as follows:
+| Metric                                                     | JSON encoding                  | Example                  |
+|------------------------------------------------------------|--------------------------------|--------------------------|
+| min, max, avg, sum on a decimal property           | string                         | "2.718281828"          |
+| min, max, avg, sum on a date property              | ISO 8601 date string           | "2021-05-01"           |
+| min, max, avg, sum on a timestamp property         | ISO 8601 timestamp string      | "2021-05-01T12:00:00Z" |
+| All other metrics                                          | number                         | 445600000              |
    *
-   * Log Safety: SAFE
+   * Log Safety: UNSAFE
    */
-export interface AggregationObjectTypeGrouping {}
+export type AggregationMetricValue = any;
 
 /**
  * Log Safety: UNSAFE
@@ -711,6 +809,15 @@ export interface AggregationObjectTypeGrouping {}
 export interface AggregationOrderBy {
   metricName: string;
 }
+
+/**
+ * Specifies how to order the buckets of a sub-aggregation.
+ *
+ * Log Safety: UNSAFE
+ */
+export type AggregationOrdering =
+  | ({ type: "metric" } & AggregationMetricOrdering)
+  | ({ type: "key" } & AggregationKeyOrdering);
 
 /**
  * Specifies a date range from an inclusive start date to an exclusive end date.
@@ -811,6 +918,15 @@ export type AnalyzerSelection = "BASE_ANALYZER" | "PHONETIC_ANALYZER";
  */
 export interface AndActionTypesQueryV2 {
   value: Array<ActionTypeSearchJsonQueryV2>;
+}
+
+/**
+ * Includes objects that match every filter.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface AndAggregationFilter {
+  value: Array<AggregationFilter>;
 }
 
 /**
@@ -975,6 +1091,16 @@ export interface ApproximateDistinctAggregationV2 {
 }
 
 /**
+ * Computes an approximate number of distinct values for the provided property.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface ApproximateDistinctMetric {
+  propertyIdentifier: PropertyIdentifier;
+  where?: AggregationFilter;
+}
+
+/**
    * Computes the approximate percentile value for the provided field. Requires Object Storage V2.
 Either field or propertyIdentifier must be supplied, but not both.
    *
@@ -986,6 +1112,17 @@ export interface ApproximatePercentileAggregationV2 {
   name?: AggregationMetricName;
   approximatePercentile: number;
   direction?: OrderByDirection;
+}
+
+/**
+ * Computes the approximate percentile value for the provided property.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface ApproximatePercentileMetric {
+  propertyIdentifier: PropertyIdentifier;
+  approximatePercentile: number;
+  where?: AggregationFilter;
 }
 
 /**
@@ -1180,6 +1317,16 @@ export interface AvgAggregationV2 {
   propertyIdentifier?: PropertyIdentifier;
   name?: AggregationMetricName;
   direction?: OrderByDirection;
+}
+
+/**
+ * Computes the average value for the provided property.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface AvgMetric {
+  propertyIdentifier: PropertyIdentifier;
+  where?: AggregationFilter;
 }
 
 /**
@@ -1499,6 +1646,15 @@ export interface CountAggregation {
 export interface CountAggregationV2 {
   name?: AggregationMetricName;
   direction?: OrderByDirection;
+}
+
+/**
+ * Computes the total count of objects.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface CountMetric {
+  where?: AggregationFilter;
 }
 
 /**
@@ -2127,6 +2283,16 @@ export interface EnumConstraint {
 }
 
 /**
+ * Includes objects where the specified property is equal to the provided value.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface EqualsAggregationFilter {
+  propertyIdentifier: PropertyIdentifier;
+  value: PropertyValue;
+}
+
+/**
    * Returns objects where the specified field is equal to a value.
 For string properties, full term matching only works when Selectable is enabled for the property in Ontology Manager.
    *
@@ -2182,6 +2348,17 @@ export interface ExactDistinctAggregationV2 {
   propertyIdentifier?: PropertyIdentifier;
   name?: AggregationMetricName;
   direction?: OrderByDirection;
+}
+
+/**
+   * Computes an exact number of distinct values for the provided property. May be slower than an approximate
+distinct metric.
+   *
+   * Log Safety: UNSAFE
+   */
+export interface ExactDistinctMetric {
+  propertyIdentifier: PropertyIdentifier;
+  where?: AggregationFilter;
 }
 
 /**
@@ -2620,6 +2797,26 @@ export interface GreatestPropertyExpression {
 export interface GroupMemberConstraint {}
 
 /**
+ * Includes objects where the specified property is greater than the provided value.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface GtAggregationFilter {
+  propertyIdentifier: PropertyIdentifier;
+  value: PropertyValue;
+}
+
+/**
+ * Includes objects where the specified property is greater than or equal to the provided value.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface GteAggregationFilter {
+  propertyIdentifier: PropertyIdentifier;
+  value: PropertyValue;
+}
+
+/**
  * Returns objects where the specified field is greater than or equal to a value.
  *
  * Log Safety: UNSAFE
@@ -2713,6 +2910,16 @@ retried without applying the action's Ontology edits more than once.
    * Log Safety: SAFE
    */
 export type IdempotencyKey = string;
+
+/**
+ * Includes objects where the specified property equals any of the provided values.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface InAggregationFilter {
+  propertyIdentifier: PropertyIdentifier;
+  value: Array<PropertyValue>;
+}
 
 /**
  * Returns action types which reference the object type with the given rid as an input or product.
@@ -3081,6 +3288,16 @@ export type InvalidTimeSeriesReferenceReason =
   | "DATASOURCE_MISMATCH"
   | "INVALID_SERIES_ID_FORMAT"
   | "UNKNOWN";
+
+/**
+ * Includes objects where the specified property is null if value is true, or not null if value is false.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface IsNullAggregationFilter {
+  propertyIdentifier: PropertyIdentifier;
+  value: boolean;
+}
 
 /**
  * Returns objects based on the existence of the specified field.
@@ -3845,6 +4062,26 @@ export interface LongValue {
 }
 
 /**
+ * Includes objects where the specified property is less than the provided value.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface LtAggregationFilter {
+  propertyIdentifier: PropertyIdentifier;
+  value: PropertyValue;
+}
+
+/**
+ * Includes objects where the specified property is less than or equal to the provided value.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface LteAggregationFilter {
+  propertyIdentifier: PropertyIdentifier;
+  value: PropertyValue;
+}
+
+/**
  * Returns objects where the specified field is less than or equal to a value.
  *
  * Log Safety: UNSAFE
@@ -3940,6 +4177,16 @@ export interface MaxAggregationV2 {
 }
 
 /**
+ * Computes the maximum value for the provided property.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface MaxMetric {
+  propertyIdentifier: PropertyIdentifier;
+  where?: AggregationFilter;
+}
+
+/**
  * Log Safety: UNSAFE
  */
 export interface MediaMetadata {
@@ -3981,6 +4228,16 @@ export interface MinAggregationV2 {
   propertyIdentifier?: PropertyIdentifier;
   name?: AggregationMetricName;
   direction?: OrderByDirection;
+}
+
+/**
+ * Computes the minimum value for the provided property.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface MinMetric {
+  propertyIdentifier: PropertyIdentifier;
+  where?: AggregationFilter;
 }
 
 /**
@@ -4092,6 +4349,101 @@ export interface NegatePropertyExpression {
 }
 
 /**
+   * The root of a nested aggregation. Metrics at the root are computed over the entire object set. Each entry in
+subAggregations divides the entire object set into buckets independently of the other entries.
+   *
+   * Log Safety: UNSAFE
+   */
+export interface NestedAggregation {
+  metrics: Record<AggregationMetricName, AggregationMetric>;
+  subAggregations: Record<SubAggregationName, SubAggregation>;
+}
+
+/**
+ * Specifies how to divide the objects in the parent bucket into buckets.
+ *
+ * Log Safety: UNSAFE
+ */
+export type NestedAggregationBucketBy =
+  | ({ type: "duration" } & NestedAggregationDurationBucketing)
+  | ({ type: "fixedWidth" } & NestedAggregationFixedWidthBucketing)
+  | ({ type: "ranges" } & NestedAggregationRangesBucketing)
+  | ({ type: "exact" } & NestedAggregationExactBucketing);
+
+/**
+   * Divides objects into buckets according to an interval. Note that this bucketing applies only on date and
+timestamp types. When bucketing by YEARS, QUARTERS, MONTHS, or WEEKS, the value must be set to
+1.
+If value is 1, buckets follow calendar intervals and may differ in length, for example months. If
+value is greater than 1, buckets have a fixed length, for example 2 DAYS is 48 hours.
+Each bucket's key is the start of the bucket in UTC: an ISO 8601 date for date properties, or an ISO 8601
+timestamp for timestamp properties. Buckets with no objects are included.
+   *
+   * Log Safety: UNSAFE
+   */
+export interface NestedAggregationDurationBucketing {
+  propertyIdentifier: PropertyIdentifier;
+  value: number;
+  unit: TimeUnit;
+  includeNullValues?: boolean;
+}
+
+/**
+ * Divides objects into buckets according to an exact value.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface NestedAggregationExactBucketing {
+  propertyIdentifier: PropertyIdentifier;
+  maxBucketCount?: number;
+  defaultValue?: PropertyValue;
+  includeNullValues?: boolean;
+}
+
+/**
+ * Divides objects into buckets with the specified width.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface NestedAggregationFixedWidthBucketing {
+  propertyIdentifier: PropertyIdentifier;
+  fixedWidth: number;
+  includeNullValues?: boolean;
+}
+
+/**
+   * Specifies a range from an inclusive start value to an exclusive end value. If startValue is omitted, the
+range has no lower bound. If endValue is omitted, the range has no upper bound.
+   *
+   * Log Safety: UNSAFE
+   */
+export interface NestedAggregationRange {
+  startValue?: any;
+  endValue?: any;
+}
+
+/**
+ * Divides objects into buckets according to specified ranges.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface NestedAggregationRangesBucketing {
+  propertyIdentifier: PropertyIdentifier;
+  ranges: Array<NestedAggregationRange>;
+  includeNullValues?: boolean;
+}
+
+/**
+ * The metrics and sub-aggregations computed over a set of objects.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface NestedAggregationResult {
+  metrics: Record<AggregationMetricName, AggregationMetricValue>;
+  subAggregations: Record<SubAggregationName, SubAggregationResult>;
+}
+
+/**
    * Describes how an object type implements an interface property when a reducer is applied to it. Is missing a
 reduced property implementation to prevent arbitrarily nested implementations.
    *
@@ -4122,6 +4474,15 @@ defaultLoadLevel.
    * Log Safety: SAFE
    */
 export interface NoLoadLevel {}
+
+/**
+ * Includes objects that do not match the filter.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface NotAggregationFilter {
+  value: AggregationFilter;
+}
 
 /**
  * Returns objects where the query is not satisfied.
@@ -5331,6 +5692,15 @@ export type OntologyVersion = string;
  */
 export interface OrActionTypesQueryV2 {
   value: Array<ActionTypeSearchJsonQueryV2>;
+}
+
+/**
+ * Includes objects that match at least one filter.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface OrAggregationFilter {
+  value: Array<AggregationFilter>;
 }
 
 /**
@@ -7373,6 +7743,39 @@ export interface StructTypeMainValue {
 }
 
 /**
+   * Divides the objects in the parent bucket into buckets, and computes metrics and further sub-aggregations for
+each bucket. Sibling sub-aggregations are computed independently over the same parent bucket.
+   *
+   * Log Safety: UNSAFE
+   */
+export interface SubAggregation {
+  bucketBy: NestedAggregationBucketBy;
+  where?: AggregationFilter;
+  orderBy: Array<AggregationOrdering>;
+  metrics: Record<AggregationMetricName, AggregationMetric>;
+  subAggregations: Record<SubAggregationName, SubAggregation>;
+}
+
+/**
+ * A caller-chosen name for a sub-aggregation in a nested aggregation.
+ *
+ * Log Safety: UNSAFE
+ */
+export type SubAggregationName = LooselyBrandedString<"SubAggregationName">;
+
+/**
+ * The buckets produced by a SubAggregation.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface SubAggregationResult {
+  accuracy: AggregationAccuracy;
+  excludedItems: number;
+  buckets: Array<AggregationBucket>;
+  nullValueBucket?: NestedAggregationResult;
+}
+
+/**
    * Contains the status of the submission criteria.
 Submission criteria are the prerequisites that need to be satisfied before an Action can be applied.
 These are configured in the Ontology Manager.
@@ -7453,6 +7856,16 @@ export interface SumAggregationV2 {
   propertyIdentifier?: PropertyIdentifier;
   name?: AggregationMetricName;
   direction?: OrderByDirection;
+}
+
+/**
+ * Computes the sum of values for the provided property.
+ *
+ * Log Safety: UNSAFE
+ */
+export interface SumMetric {
+  propertyIdentifier: PropertyIdentifier;
+  where?: AggregationFilter;
 }
 
 /**

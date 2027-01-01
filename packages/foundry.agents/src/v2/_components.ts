@@ -51,6 +51,7 @@ export interface AgentDefinition {
  */
 export interface AgentDefinitionVersion {
   version: AgentVersion;
+  agentRid: AgentRid;
   createdTime: _Core.CreatedTime;
   createdBy: _Core.CreatedBy;
   argumentDefinitions: Array<ArgumentDefinition>;
@@ -81,6 +82,7 @@ export interface AgentSession {
   agentRid: AgentRid;
   agentApiNameIdentifier?: AgentApiNameIdentifier;
   agentVersion: AgentVersion;
+  metadata: SessionMetadata;
 }
 
 /**
@@ -175,6 +177,7 @@ export type ContextItemType = LooselyBrandedString<"ContextItemType">;
 export interface CreateAgentSessionRequest {
   agent: AgentIdentifier;
   arguments: Record<ArgumentName, JsonValue | undefined>;
+  scenarioRid?: ScenarioRid;
   agentVersion: AgentVersion;
 }
 
@@ -276,6 +279,15 @@ export type EventId = string;
 export type EventType = LooselyBrandedString<"EventType">;
 
 /**
+ * The full, unredacted metadata for an Agent session.
+ *
+ * Log Safety: SAFE
+ */
+export interface FullSessionMetadata {
+  scenarioRid?: ScenarioRid;
+}
+
+/**
  * The result of reading Agent session state.
  *
  * Log Safety: UNSAFE
@@ -356,11 +368,26 @@ export interface RecordType {
 }
 
 /**
+   * A redacted view of the metadata for an Agent session. Returned when the caller does not have permission to view
+the full metadata for the session.
+   *
+   * Log Safety: SAFE
+   */
+export interface RedactedSessionMetadata {}
+
+/**
  * The caller must provide this argument when starting an agent session.
  *
  * Log Safety: SAFE
  */
 export interface RequiredArgument {}
+
+/**
+ * The unique resource identifier of an ontology scenario.
+ *
+ * Log Safety: SAFE
+ */
+export type ScenarioRid = LooselyBrandedString<"ScenarioRid">;
 
 /**
  * The event was accepted for asynchronous handling.
@@ -411,6 +438,15 @@ export interface SendEventSessionNotReady {}
  * Log Safety: SAFE
  */
 export type SessionId = LooselyBrandedString<"SessionId">;
+
+/**
+ * Additional metadata for an Agent session.
+ *
+ * Log Safety: SAFE
+ */
+export type SessionMetadata =
+  | ({ type: "redacted" } & RedactedSessionMetadata)
+  | ({ type: "full" } & FullSessionMetadata);
 
 /**
  * The session has not started and its state cannot be read yet. Retry after a short delay.

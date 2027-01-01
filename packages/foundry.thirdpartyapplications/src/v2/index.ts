@@ -30,6 +30,7 @@ export type {
   DeployWebsitePermissionDenied,
   FileCountLimitExceeded,
   FileSizeLimitExceeded,
+  InvalidHeadersConfiguration,
   InvalidVersion,
   ScanningErrored,
   ScanningInProgress,
